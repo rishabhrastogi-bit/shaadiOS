@@ -26,21 +26,22 @@
 <img class="mark-reveal" src="/mark.svg" alt="" aria-hidden="true">
 <img class="logo-reveal" src="/wordmark.svg" alt="" aria-hidden="true">
 
-<!-- The road: full-screen photo chapters, cross-faded by immersive.js (data-sat drains the colour) -->
-<div class="road-scenes" aria-label="The road most marriages take">
-  <figure class="scene" data-sat="1"><img src="/img/story/promise.jpg" alt=""><figcaption class="right"><p class="eyebrow">It begins</p><h2>With a promise.</h2><p class="lead">Saat phere. Two families. One future.</p></figcaption></figure>
-  <figure class="scene" data-sat="1"><img src="/img/story/family.jpg" alt=""><figcaption class="left"><p class="eyebrow">Then</p><h2>Life gets full.</h2><p class="lead">Two careers, one home, and a calendar that never stops.</p></figcaption></figure>
-  <figure class="scene" data-sat="1"><img src="/img/story/apart.jpg" alt=""><figcaption class="right"><p class="eyebrow">Some days</p><h2>Easy days, distant days.</h2><p class="lead">The good moments, the quiet ones, and the ones nobody talks about.</p></figcaption></figure>
-  <figure class="scene" data-sat="1"><img src="/img/story/elders.jpg" alt=""><figcaption class="left"><p class="eyebrow">All around you</p><h2>Family, and everyone&rsquo;s advice.</h2><p class="lead">Parents, in-laws, relatives. Much love, many opinions. &ldquo;Adjust kar lo.&rdquo;</p></figcaption></figure>
-  <figure class="scene" data-sat="1"><img src="/img/story/coparent-dad.jpg" alt=""><figcaption class="right"><p class="eyebrow">Then</p><h2>The kids&rsquo; world.</h2><p class="lead">School runs, tuition, vaccinations, and who&rsquo;s picking up today.</p></figcaption></figure>
-  <figure class="scene" data-sat="1"><img src="/img/story/married.jpg" alt=""><figcaption class="left"><p class="eyebrow">Through it all</p><h2>Growing, together.</h2><p class="lead">Goals you set as a couple, and a simple way to see how you&rsquo;re doing.</p></figcaption></figure>
-  <figure class="scene" data-sat="1"><img src="/img/story/counsel.jpg" alt=""><figcaption class="right"><p class="eyebrow">And when you want it</p><h2>Another perspective.</h2><p class="lead">A counsellor, coach or mediator, whenever you&rsquo;d like one. Good times or hard.</p></figcaption></figure>
-  <ol class="road" aria-hidden="true"><li>Promise</li><li>Everyday</li><li>Ups &amp; downs</li><li>Family</li><li>Kids</li><li>Goals</li><li class="gold">Support</li></ol>
+<!-- The moments: everyday situations, each sorted where the butterfly lands (driven by immersive.js) -->
+<div class="road-scenes" aria-label="Everyday moments, sorted">
+  <figure class="scene m" style="--bg:#FBE6D8"><figcaption class="moment"><p class="when">7:40 am &middot; a school morning</p><p class="q">Who&rsquo;s on school drop-off today?</p><p class="a"><span class="tick" aria-hidden="true">&#10003;</span><span>Papa&rsquo;s on it today. You both had a reminder at 7:30.</span></p></figcaption></figure>
+  <figure class="scene m" style="--bg:#E2F0E4"><figcaption class="moment"><p class="when">Tuesday &middot; after school</p><p class="q">A new circular from school.</p><p class="a"><span class="tick" aria-hidden="true">&#10003;</span><span>Sports day is on both your calendars: Friday, 9 am.</span></p></figcaption></figure>
+  <figure class="scene m" style="--bg:#FBF0D0"><figcaption class="moment"><p class="when">Month end</p><p class="q">Swimming fees, &#8377;4,500. Who paid what?</p><p class="a"><span class="tick" aria-hidden="true">&#10003;</span><span>Split 70/30, the way you agreed. Settled in one tap.</span></p></figcaption></figure>
+  <figure class="scene m" style="--bg:#F9E0E6"><figcaption class="moment"><p class="when">Saturday evening</p><p class="q">She lost her first tooth!</p><p class="a"><span class="tick" aria-hidden="true">&#10003;</span><span>Shared with Papa the moment it happened.</span></p></figcaption></figure>
+  <figure class="scene m" style="--bg:#ECE5F8"><figcaption class="moment"><p class="when">Two weeks ahead</p><p class="q">Can the kids stay an extra night for the wedding?</p><p class="a"><span class="tick" aria-hidden="true">&#10003;</span><span>Asked, agreed and on the calendar. No back-and-forth.</span></p></figcaption></figure>
+  <figure class="scene m" style="--bg:#F6E7DF"><figcaption class="moment"><p class="when">Next week</p><p class="q">Your anniversary.</p><p class="a"><span class="tick" aria-hidden="true">&#10003;</span><span>A reminder today, and three small ideas to make it special.</span></p></figcaption></figure>
+  <figure class="scene m" style="--bg:#E0ECF5"><figcaption class="moment"><p class="when">Whenever you&rsquo;d like</p><p class="q">A fresh perspective?</p><p class="a"><span class="tick" aria-hidden="true">&#10003;</span><span>A counsellor you can talk to this Thursday, booked in the app.</span></p></figcaption></figure>
+  <div class="bfly" aria-hidden="true"><img class="w" src="/img/story/bfly-left.webp" alt=""><img class="w" src="/img/story/bfly-right.webp" alt=""><img src="/img/story/bfly-body.webp" alt=""></div>
+  <ol class="road" aria-hidden="true"><li>Mornings</li><li>School</li><li>Money</li><li>Memories</li><li>Plans</li><li>Us</li><li class="gold">Support</li></ol>
 </div>
 
 <header class="bar">
   <a href="/" class="brand"><img src="/img/logo/logo-horizontal-cream.svg" alt="ShaadiOS" width="150" height="35"></a>
-  <nav><a href="#tools">The tools</a><a href="#help">Find help</a><a href="#screens">The app</a><a href="/guides/">Guides</a><a class="pill" href="/early-access">Get early access</a></nav>
+  <nav><a href="#app">The app</a><a href="#founding">Founding members</a><a href="#help">Find help</a><a href="/guides/">Guides</a><a class="pill" href="#app" data-perch>Get the app</a></nav>
 </header>
 
 <!-- Story captions. data-z: the camera depth where a caption is strongest (the road);
@@ -49,6 +50,7 @@
   <div class="cap hero" data-z="7" data-span="2.6">
     <p class="eyebrow">ShaadiOS&trade;</p>
     <h1>Every relationship needs <br>a little care, <em>every day.</em></h1>
+    <div class="hero-cta"><a class="cta" href="#app">Get the app</a><a class="cta ghost" href="#founding">Become a founding member</a></div>
   </div>
   <div class="cap hero cue-cap" data-z="7" data-span="2.6"><p class="cue">Scroll <span>↓</span></p></div>
   <div class="cap mid" data-z="2.6" data-span="1.8"><p class="eyebrow">Step inside</p><h2>Every relationship <br>has its <em>seasons.</em></h2></div>
@@ -62,72 +64,68 @@
   <section id="story" aria-label="The story"></section>
 
   <div id="content">
-    <section class="block intro">
-      <p class="eyebrow">ShaadiOS</p>
-      <h2>For every chapter, and every day.</h2>
-      <p class="lead dark">Relationship, family and wellbeing tools for Indian couples and parents: plan, parent and grow together, with counsellors and mediators whenever you want them.</p>
-    </section>
-
-    <section class="block" id="tools">
-      <div class="tool">
-        <img src="/img/story/married.jpg" alt="An Indian couple in festive clothes" loading="lazy">
-        <div><p class="eyebrow">Remember</p><h3>Keep the good visible.</h3>
-          <p>A shared calendar for the dates that matter, ideas for small surprises, and a quiet log of the effort each of you puts in, so it doesn&rsquo;t go unnoticed.</p></div>
-      </div>
-      <div class="tool flip">
-        <img src="/img/story/understand.jpg" alt="A couple looking at a tablet together" loading="lazy">
-        <div><p class="eyebrow">Understand</p><h3>See it from their side.</h3>
-          <p>Social feeds tend to show you more of what you already feel. ShaadiOS uses AI to do the opposite: it gently shares content that helps each of you understand what the other is going through, and closes the gaps that misunderstanding leaves.</p></div>
-      </div>
-      <div class="tool">
-        <img src="/img/story/counsel.jpg" alt="A couple talking with a counsellor" loading="lazy">
-        <div><p class="eyebrow">Expert support</p><h3>Talk to someone, any time.</h3>
-          <p>Book a counsellor, coach or mediator for a fresh perspective, whether things are going well or feel stuck. Early conversations keep the whole family close.</p></div>
-      </div>
-      <div class="tool flip">
-        <img src="/img/story/family.jpg" alt="An Indian family together outdoors" loading="lazy">
-        <div><p class="eyebrow">Parenting</p><h3>Run the kids&rsquo; day, together.</h3>
-          <p>School runs, classes, vaccinations and reminders on one shared board, with who&rsquo;s doing what. Living together, it keeps the household running. Living apart, switch to a custody schedule that follows your agreement or a court&rsquo;s order.</p></div>
-      </div>
-      <div class="tool">
-        <img src="/img/story/clarity.jpg" alt="Two people talking across a table" loading="lazy">
-        <div><p class="eyebrow">Your story</p><h3>Moments, milestones, efforts.</h3>
-          <p>A private, dated timeline in your own words: the celebrations, the efforts, the hard days too. Whenever you need to look back, it&rsquo;s all there.</p></div>
-      </div>
-    </section>
-
-    <section class="block tint" id="help">
-      <div class="two">
+    <section class="block appsec" id="app">
+      <div class="app-grid">
         <div>
+          <p class="eyebrow">The app &middot; now in early access</p>
+          <h2>Moments like these, <em>sorted in one calm app.</em></h2>
+          <p class="lead dark">For couples and parents, together or in two homes. Everything stays Only me until you choose to share it.</p>
+      <div class="stores">
+        <a class="store" data-perch href="https://play.google.com/apps/testing/app.shaadios" rel="noopener"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><small>Android</small>Join on Google Play</span></a>
+        <a class="store" data-perch href="https://testflight.apple.com/join/9mwm9ZHD" rel="noopener"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><small>iPhone</small>Join on TestFlight</span></a>
+      </div>
+          <p class="fine">Free during early access in India, the UAE, Canada, Australia and New Zealand. The App Store version is coming soon. <a href="/early-access">More about early access &rarr;</a></p>
+        </div>
+        <div class="app-phone"><div class="frame"><img src="/img/story/app-parenting.webp" alt="The ShaadiOS app: where the kids are today, their day, and buttons for Message, Call, Handover, Moments and School" width="660" height="1489" loading="lazy"></div></div>
+      </div>
+    </section>
+
+    <section class="block tint" id="founding">
+      <div class="found">
+        <div>
+          <p class="eyebrow">Founding members</p>
+          <h2>Help bring ShaadiOS to its first families.</h2>
+          <p class="lead dark">We&rsquo;re building ShaadiOS independently. Founding members help fund our pilot with Indian couples and co-parents, and get something real in return at launch. It&rsquo;s a pledge for now: nothing is charged until founding memberships open.</p>
+          <p><a class="cta" data-perch href="/founding.html#pilot">Become a founding member</a></p>
+        </div>
+        <ul class="tiers">
+          <li><b>Supporter</b><span class="amt">&#8377;499</span><small>Early access and a founding member badge in the app</small></li>
+          <li class="best"><b>Founding family</b><span class="amt">&#8377;1,999</span><small>1 year of premium features at launch, and everything in Supporter</small></li>
+          <li><b>Pilot partner</b><span class="amt">&#8377;4,999</span><small>One concierge session (counselling or mediation), and everything in Founding family</small></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section class="block" id="help">
+      <div class="help-in">
           <p class="eyebrow">Find help, in one place</p>
           <h2>Experts for every stage of family life.</h2>
           <p class="lead dark">Couples coaching, counselling, parenting advice or mediation: find the right professional in one place, compare options and book a consultation.</p>
           <ul class="chips"><li>Couples coaches</li><li>Mediators</li><li>Relationship counsellors</li><li>Therapists &amp; mental health</li><li>Family advocates</li><li>Child specialists</li></ul>
         </div>
-        <img class="side-img" src="/img/story/mediation.jpg" alt="A couple in a mediation session" loading="lazy">
-      </div>
 
       <p class="fine">ShaadiOS connects you with independent professionals; it is not itself a law firm or a medical provider.</p>
     </section>
 
-    <section id="screens" class="showcase" style="--n:3">
-      <div class="sc-sticky">
-        <div class="sc-text">
-          <p class="eyebrow">A look inside the app</p>
-          <h2>It changes with your chapter.</h2>
-          <ol class="sc-steps"><li data-i="0"><span class="sc-tag">Choose your chapter</span></li><li data-i="1"><span class="sc-tag">Find the right help</span></li><li data-i="2"><span class="sc-tag">Parenting, together or apart</span></li></ol>
-          <p><a class="more" href="/features">See every feature →</a></p>
-        </div>
-        <div class="sc-phone"><div class="sc-glow"></div><img src="/img/story/peek-chooser.webp" alt="A close-up of the ShaadiOS app: choosing your chapter" loading="lazy" data-i="0"><img src="/img/story/peek-explore.webp" alt="A close-up of the ShaadiOS app: finding the right help" loading="lazy" data-i="1"><img src="/img/story/peek-parenting.webp" alt="A close-up of the ShaadiOS app: parenting, together or apart" loading="lazy" data-i="2"><div class="sc-dots"><i></i><i></i><i></i></div></div>
+
+    <section class="block tint" id="guides">
+      <p class="eyebrow">Guides</p>
+      <h2>Reads for every chapter.</h2>
+      <div class="guides">
+        <a class="guide" data-perch href="/guides/sharing-household-chores"><img src="/img/guides/situations-expat-chores-1.webp" alt="" loading="lazy"><span class="g-k">Everyday life</span><span class="g-t">Sharing household chores: split the mental load and get your family time back</span></a>
+        <a class="guide" data-perch href="/guides/relationship-counselling"><img src="/img/guides/situations-counselling.webp" alt="" loading="lazy"><span class="g-k">Relationships</span><span class="g-t">Marriage counselling in India: near you, online, free, and how to choose</span></a>
+        <a class="guide" data-perch href="/guides/co-parenting"><img src="/img/guides/app-reads-two-homes-basics-a.webp" alt="" loading="lazy"><span class="g-k">Parenting</span><span class="g-t">Co-parenting: meaning, rules and life in two homes</span></a>
       </div>
+      <p class="more-g"><a href="/guides/">All guides &rarr;</a></p>
     </section>
 
-    <section class="block tint" id="world">
+    <section class="block" id="world">
       <div class="two">
         <div>
           <p class="eyebrow">In India and abroad</p>
           <h2>Built for Indian families, wherever they live.</h2>
-          <p class="lead dark">Dubai or Delhi, London or Lucknow. Different time zones, the same relationship.</p>
+          <p class="lead dark">Dubai or Delhi, Toronto or Lucknow. Different time zones, the same relationship.</p>
         </div>
         <div>
           <p class="eyebrow">Private by design</p>
@@ -137,9 +135,14 @@
       </div>
     </section>
 
-    <section class="block" id="join">
-      <p class="eyebrow">Launching soon</p>
-      <h2>Be among the first.</h2>
+    <section class="block tint" id="join">
+      <p class="eyebrow">Early access</p>
+      <h2>Try ShaadiOS today.</h2>
+      <div class="stores">
+        <a class="store" data-perch href="https://play.google.com/apps/testing/app.shaadios" rel="noopener"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><small>Android</small>Join on Google Play</span></a>
+        <a class="store" data-perch href="https://testflight.apple.com/join/9mwm9ZHD" rel="noopener"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><small>iPhone</small>Join on TestFlight</span></a>
+      </div>
+      <p class="fine">Prefer an email? Leave yours and we&rsquo;ll send you the link.</p>
       <form class="waitlist" name="waitlist" method="POST" action="https://script.google.com/macros/s/AKfycbzRIk2sH-IwLeONXcmqUgnIpb0312BX4bGIg6F0KAyWqOOzxXV5eFdE1qpSB_YdAwYg/exec" data-waitlist>
         <input type="hidden" name="page" value="">
         <p class="hp"><label>Leave empty <input name="bot-field"></label></p>
@@ -157,9 +160,9 @@
           <option value="canada">Canada</option><option value="australia">Australia</option><option value="singapore">Singapore</option>
           <option value="europe">Europe</option><option value="other">Somewhere else</option>
         </select>
-        <button type="submit">Join the waitlist</button>
+        <button type="submit">Email me the link</button>
       </form>
-      <p class="fine">Free to join. We&rsquo;ll email you once at launch. Want to help fund the pilot? <a href="/founding.html#pilot">Become a founding member</a>.</p>
+      <p class="fine">We&rsquo;ll only email you about early access. Want to help fund the pilot? <a href="/founding.html#pilot">Become a founding member</a>.</p>
     </section>
 
     <footer class="foot">
@@ -179,6 +182,8 @@
 </main>
 
 <div class="progress" aria-hidden="true"><span></span></div>
+<!-- The visiting butterfly, like the app's: flies in, drifts, settles on something; tap to get the app -->
+<a class="bfly visitor" href="#app" tabindex="-1" aria-hidden="true"><img class="w" src="/img/story/bfly-left.webp" alt=""><img class="w" src="/img/story/bfly-right.webp" alt=""><img src="/img/story/bfly-body.webp" alt=""></a>
 <script type="module" src="/immersive.js"></script>
 </body>
 </html>

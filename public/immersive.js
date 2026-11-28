@@ -129,7 +129,7 @@ function screenYToWorld(dist, frac) { return (0.5 - frac) * 2 * dist * tanH; }  
 // ---------- DOM
 const story = document.getElementById('story'), wrap = document.getElementById('wrap'), bar = document.querySelector('.bar');
 const prog = document.querySelector('.progress span'), vignette = document.querySelector('.vignette');
-const road = document.querySelector('.road-scenes'), scenes = [...road.querySelectorAll('.scene')], marks = [...road.querySelectorAll('.road li')];
+const road = document.querySelector('.road-scenes'), scenes = [...road.querySelectorAll('.scene')], marks = [...road.querySelectorAll('.road li')], bfly = road.querySelector('.bfly');
 const veil = document.querySelector('.light-veil'), captions = document.querySelector('.captions'), reveal = document.querySelector('.logo-reveal'), markImg = document.querySelector('.mark-reveal'),  logo = document.querySelector('.brand img');
 const caps = [...document.querySelectorAll('.cap')].map((el) => ({ el,
   z: el.dataset.z !== undefined ? +el.dataset.z : null, span: +(el.dataset.span || 3),
@@ -144,6 +144,12 @@ function readScroll() {
   scrollPos = scrollY; target = clamp(scrollPos / storyRange());
   prog.style.width = (clamp(scrollPos / (document.documentElement.scrollHeight - innerHeight)) * 100).toFixed(1) + '%';
   bar.classList.toggle('solid', scrollPos > storyRange() - 40);
+  // Jumping straight past the story (the header and opening buttons do) skips update(), so the header
+  // gets its dark logo here too.
+  if (bar.classList.contains('solid')) {
+    if (!logo.src.endsWith('/img/logo/logo-horizontal.svg')) logo.src = '/img/logo/logo-horizontal.svg';
+    bar.style.color = '#2F2622';
+  }
 }
 addEventListener('scroll', readScroll, { passive: true });
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); readScroll(); });
@@ -236,10 +242,29 @@ function update(p, t) {
       img.style.setProperty('--zoom', lerp(1.12, 1.0, clamp((p - (c - W)) / (2 * W))).toFixed(4));
       img.style.filter = `saturate(${sat}) brightness(${lerp(1, 0.78, 1 - sat)}) contrast(${lerp(1, 1.06, 1 - sat)})`;
     }
-    const cap = s.querySelector('figcaption'); if (cap) cap.style.setProperty('--dy', ((c - p) * 600).toFixed(1) + 'px');
+    // Moments sit still while being read, then glide up and away as the next rises from below.
+    const dyc = s.classList.contains('m') ? Math.sign(c - p) * smooth(0.22 * W, 0.75 * W, Math.abs(c - p)) * Math.min(380, innerHeight * 0.5) : (c - p) * 600;
+    const cap = s.querySelector('figcaption'); if (cap) cap.style.setProperty('--dy', dyc.toFixed(1) + 'px');
     if (p >= c - W * 0.5) active = k;
   });
   marks.forEach((m, k) => m.classList.toggle('on', k <= Math.min(active, 5)));
+
+  // ---- the butterfly: flies to each moment's card and lands on its corner; the moment is sorted once
+  // it lands. f counts scenes (scene k is centred at f = k + 0.5); it lands at k + 0.35, takes off at k + 0.65.
+  const f = (p - ROAD0) / W, n = scenes.length;
+  scenes.forEach((s, k) => s.classList.toggle('solved', f >= k + 0.35));
+  if (bfly) {
+    const k = Math.max(0, Math.min(n - 1, Math.floor(f + 0.35))), u = f + 0.35 - k;
+    const spot = (i) => { const r = scenes[i].querySelector('.moment').getBoundingClientRect(); return [r.right - bfly.clientWidth * 0.75, r.top - bfly.clientHeight * 0.55]; };
+    const [x1, y1] = spot(k), [x0, y0] = k > 0 ? spot(k - 1) : [-90, innerHeight * 0.9];
+    const e = smooth(0, 0.7, u), flying = e < 1;
+    const flut = reduce ? 0 : Math.sin(t * 9) * 5 * (flying ? 1 : 0.15);
+    const x = lerp(x0, x1, e), y = lerp(y0, y1, e) - Math.sin(e * Math.PI) * Math.min(150, innerHeight * 0.18) + flut;
+    const tilt = flying ? clamp((x1 - x0) / 700, -1, 1) * 20 : 4;
+    bfly.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`;
+    bfly.style.opacity = (f > -0.35 && f < n + 0.1 ? 1 : 0).toString();
+    bfly.classList.toggle('landed', !flying);
+  }
 
   // ---- captions
   const leave = frozenBeyond ? 0 : smooth(storyRange() + innerHeight * 0.9, storyRange() + innerHeight * 1.0, scrollPos);   // content slides up over the logo
@@ -251,14 +276,17 @@ function update(p, t) {
     if (c.p !== null) { o = 1 - Math.abs(p - c.p) / c.pspan; if (c.hold && p >= c.p) o = 1; dy = (p - c.p) * -400; }
     else { o = 1 - Math.abs(zNow - c.z) / c.span; if (c.hero) o = 1 - smooth(0.04, 0.085, p); dy = (zNow - c.z) * 10; if (p > ROAD0) o = 0; }
     c.el.style.opacity = clamp(o).toFixed(3); c.el.style.setProperty('--dy', dy.toFixed(1) + 'px');
+    // Buttons in a caption only take taps while it can be seen.
+    c.el.querySelectorAll('a').forEach((l) => { l.style.pointerEvents = clamp(o) * stay > 0.5 ? 'auto' : 'none'; });
   });
   reveal.style.opacity = (logoIn * stay).toFixed(3); markImg.style.opacity = (real * stay).toFixed(3);
 
   // ---- header colours
-  const light = open > 0.5 || bar.classList.contains('solid');
+  const light = open > 0.5 || roadOn > 0.5 || bar.classList.contains('solid');   // dark header over the light moments too
   const want = light ? '/img/logo/logo-horizontal.svg' : '/img/logo/logo-horizontal-cream.svg';
   if (!logo.src.endsWith(want)) logo.src = want;
   bar.style.color = light ? '#2F2622' : '';
+  bar.classList.toggle('light', light);
   return roadOn > 0.999 && open === 0;                                    // the photos fully cover the canvas
 }
 
@@ -300,6 +328,74 @@ if (show) {
     [steps, shots, dots].forEach((list) => list.forEach((el, n) => el.classList.toggle('on', n === k)));
   };
   addEventListener('scroll', pick, { passive: true }); pick();
+}
+
+// ---------- the visiting butterfly, like the app's waiting butterfly: once you're past the story it
+// flies in, drifts slowly (tilting toward where it's going) and settles on something you can tap, first
+// the "Get the app" button. After a while it moves to another visible spot. Tapping it goes to the app.
+// Reduce Motion: it simply rests on the header button.
+const visitor = document.querySelector('.bfly.visitor');
+if (visitor) {
+  const pill = document.querySelector('.bar .pill');
+  const inView = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.top > 60 && r.bottom < innerHeight - 20; };
+  const perches = () => [...document.querySelectorAll('[data-perch]')].filter((el) => el === pill || inView(el));
+  const sz = () => visitor.offsetWidth;
+  // It sits on a corner, not over the words: the top-right one, or the top-left one if that's off-screen.
+  const seat = (el) => {
+    const r = el.getBoundingClientRect(), w = sz();
+    let px = r.right - w * 0.36;
+    if (px + w > innerWidth - 4) px = r.left - w * 0.64;
+    return [px, Math.max(2, r.top - w * 0.62)];
+  };
+  const ease = (k) => 0.5 - Math.cos(Math.PI * k) / 2;
+  let state = 'away', x = -90, y = innerHeight * 0.4, legs = [], from = [0, 0], to = [0, 0], t0 = 0, dur = 1, perch = null, until = 0, tilt = 0, seen = false;
+  const content = () => scrollY > storyRange() + innerHeight * 0.6;
+  const startLeg = (now) => {
+    const leg = legs.shift();
+    from = [x, y]; t0 = now; dur = 3800 + Math.random() * 1200;
+    if (leg === 'perch') { to = null; dur = 3200 + Math.random() * 800; }
+    else to = leg;
+  };
+  const plan = (now, first) => {
+    const choices = perches().filter((el) => el !== perch);
+    perch = first || !choices.length ? pill : choices[Math.floor(Math.random() * choices.length)];
+    const wx = innerWidth * (0.25 + Math.random() * 0.5), wy = innerHeight * (0.25 + Math.random() * 0.4);
+    legs = [[wx, wy], 'perch']; state = 'flying'; startLeg(now);
+  };
+  const step = (now) => {
+    const want = content();
+    if (reduce) {
+      if (want) { [x, y] = seat(pill); state = 'perched'; }
+      visitor.style.opacity = want ? '1' : '0';
+    } else if (state === 'away') {
+      if (want) {
+        x = Math.random() < 0.5 ? -80 : innerWidth + 30; y = innerHeight * (0.3 + Math.random() * 0.3);
+        plan(now, !seen); seen = true;
+      }
+    } else if (state === 'flying' || state === 'leaving') {
+      const k = Math.min(1, (now - t0) / dur), e = ease(k);
+      const dest = to || seat(perch);
+      const nx = from[0] + (dest[0] - from[0]) * e, ny = from[1] + (dest[1] - from[1]) * e - Math.sin(Math.PI * e) * 60 + Math.sin(now / 420) * 6 * (1 - k * k);
+      tilt += ((nx > x ? 1 : -1) * 12 - tilt) * 0.04;
+      x = nx; y = ny;
+      if (k >= 1) {
+        if (state === 'leaving') state = 'away';
+        else if (legs.length) startLeg(now);
+        else { state = 'perched'; until = now + 18000 + Math.random() * 9000; }
+      }
+      if (state === 'flying' && !want) { legs = []; from = [x, y]; to = [x < innerWidth / 2 ? -100 : innerWidth + 60, y - 120]; t0 = now; dur = 2600; state = 'leaving'; }
+    } else if (state === 'perched') {
+      [x, y] = seat(perch); tilt *= 0.9;
+      if (!want) { from = [x, y]; to = [x < innerWidth / 2 ? -100 : innerWidth + 60, y - 120]; t0 = now; dur = 2600; state = 'leaving'; }
+      else if (now > until || (perch !== pill && !inView(perch))) plan(now, false);
+    }
+    visitor.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(state === 'perched' ? 0 : tilt).toFixed(1)}deg)`;
+    if (!reduce) visitor.style.opacity = state === 'away' ? '0' : '1';
+    visitor.classList.toggle('resting', state === 'perched');
+    visitor.classList.toggle('on', state === 'perched');
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 frame();
