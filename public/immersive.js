@@ -398,4 +398,53 @@ if (visitor) {
   requestAnimationFrame(step);
 }
 
+// ---------- numbers count up when they come into view
+const fmtN = (n, f) => f === 'lakh' ? (n / 100000).toFixed(1).replace(/\.0$/, '') : f === 'in' ? Math.round(n).toLocaleString('en-IN') : String(Math.round(n));
+const counters = document.querySelectorAll('.count');
+if ('IntersectionObserver' in window && !reduce) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const el = e.target, to = +el.dataset.to, f = el.dataset.format, t0 = performance.now();
+    const tick = (now) => { const k = Math.min(1, (now - t0) / 1600); el.textContent = fmtN(to * (1 - Math.pow(1 - k, 3)), f); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), { threshold: 0.5 });
+  counters.forEach((el) => io.observe(el));
+}
+
+// ---------- chapters: tabs (click, or arrow keys)
+const tabList = document.querySelector('.ch-tabs');
+if (tabList) {
+  const tabs = [...tabList.querySelectorAll('[role=tab]')];
+  const pick = (t) => tabs.forEach((b) => {
+    const on = b === t, panel = document.getElementById(b.getAttribute('aria-controls'));
+    b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; panel.hidden = !on; panel.classList.toggle('on', on);
+  });
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => pick(b));
+    b.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); e.preventDefault();
+    });
+  });
+}
+
+// ---------- the 20-second check-in: stays in the browser, nothing is sent
+const ci = document.querySelector('.checkin');
+if (ci) {
+  const answers = {};
+  ci.querySelectorAll('.opts').forEach((g) => g.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    g.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    answers[g.dataset.q] = +b.dataset.v;
+    const vals = Object.values(answers), total = ci.querySelectorAll('.opts').length;
+    if (vals.length < total) return;
+    const avg = vals.reduce((a, v) => a + v, 0) / total, out = ci.querySelector('.result');
+    out.innerHTML = avg >= 3.3
+      ? '<strong>Sounds like a steady month.</strong> Keep the small rituals going: a date night or a long walk this week keeps it that way.'
+      : avg >= 2.3
+        ? '<strong>A little wobbly, and that’s normal.</strong> One unhurried 30-minute talk this week, phones away, can reset a lot. ShaadiOS nudges you to have it.'
+        : '<strong>It sounds like a lot right now.</strong> You don’t have to carry it alone. A confidential talk with a counsellor is a strong first step, and the ShaadiOS concierge can point you to the right person.';
+    out.classList.add('on');
+  })));
+}
+
 frame();
