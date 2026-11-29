@@ -447,4 +447,22 @@ if (ci) {
   })));
 }
 
+// ---------- sneak peek: real app screens, one after another while it's on screen (pauses on hover)
+const peek = document.querySelector('.peek');
+if (peek) {
+  const shots = [...peek.querySelectorAll('.scr img')], dots = [...peek.querySelectorAll('.peek-dots button')], cap = peek.querySelector('.peek-cap');
+  let cur = 0, timer = null, hover = false, seen = false;
+  const show = (k) => {
+    cur = (k + shots.length) % shots.length;
+    shots.forEach((im, i) => im.classList.toggle('on', i === cur));
+    dots.forEach((d, i) => { if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    cap.innerHTML = shots[cur].dataset.cap;
+  };
+  const run = () => { clearInterval(timer); if (!reduce && seen && !hover) timer = setInterval(() => show(cur + 1), 3800); };
+  dots.forEach((d, i) => d.addEventListener('click', () => { show(i); run(); }));
+  peek.addEventListener('mouseenter', () => { hover = true; run(); });
+  peek.addEventListener('mouseleave', () => { hover = false; run(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { seen = es[0].isIntersecting; run(); }, { threshold: 0.3 }).observe(peek);
+}
+
 frame();
