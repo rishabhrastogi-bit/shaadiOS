@@ -1,0 +1,13 @@
+{
+  // The ShaadiOS team console (team.shaadios.app): the app's web build, for team accounts only.
+  // Built from mobile/ with `expo export --platform web` (web.output "single"); member data comes only
+  // from the server after a team sign-in.
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "shaadios-team",
+  "compatibility_date": "2026-10-19",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [{ "pattern": "team.shaadios.app", "custom_domain": true }]
+}
