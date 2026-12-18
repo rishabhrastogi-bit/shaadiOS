@@ -2,76 +2,104 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Features — ShaadiOS</title>
-<meta name="description" content="Every ShaadiOS feature: shared calendar, check-ins, co-parenting hub, document vault and concierge support for Indian couples and parents.">
-<meta property="og:title" content="Features — ShaadiOS"><meta property="og:description" content="Every ShaadiOS feature: shared calendar, check-ins, co-parenting hub, document vault and concierge support for Indian couples and parents.">
-<meta property="og:image" content="https://shaadios.app/img/logo/logo-stacked.png"><meta property="og:type" content="website"><meta property="og:site_name" content="ShaadiOS"><meta property="og:image:width" content="2000"><meta property="og:image:height" content="1317"><meta property="og:image:alt" content="ShaadiOS logo: two interlocking rings in rose and sage"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Features — ShaadiOS"><meta name="twitter:description" content="Every ShaadiOS feature: shared calendar, check-ins, co-parenting hub, document vault and concierge support for Indian couples and parents."><meta name="twitter:image" content="https://shaadios.app/img/logo/logo-stacked.png">
+<meta name="description" content="Everything ShaadiOS does: one calendar, the kids' details and schedule, calm co-parenting tools for two homes, couple check-ins and help whenever you want it.">
+<meta property="og:title" content="Features — ShaadiOS"><meta property="og:description" content="Everything ShaadiOS does: one calendar, the kids' details and schedule, calm co-parenting tools for two homes, couple check-ins and help whenever you want it.">
+<meta property="og:image" content="https://shaadios.app/img/logo/logo-stacked.png"><meta property="og:type" content="website"><meta property="og:site_name" content="ShaadiOS"><meta property="og:image:width" content="2000"><meta property="og:image:height" content="1317"><meta property="og:image:alt" content="ShaadiOS logo: two interlocking rings in rose and sage"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Features — ShaadiOS"><meta name="twitter:description" content="Everything ShaadiOS does: one calendar, the kids' details and schedule, calm co-parenting tools for two homes, couple check-ins and help whenever you want it."><meta name="twitter:image" content="https://shaadios.app/img/logo/logo-stacked.png">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/img/logo/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/story.css">
+<link rel="stylesheet" href="/style.css?v=c029113e"><link rel="stylesheet" href="/story.css?v=1aa046ff"><link rel="stylesheet" href="/site.css?v=7ad7f1ef"><meta name="color-scheme" content="light">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ShaadiOS","url":"https://shaadios.app/","logo":"https://shaadios.app/img/logo/logo-stacked.png","email":"support@shaadios.app","sameAs":["https://www.instagram.com/shaadios.app/","https://www.facebook.com/profile.php?id=1288207277718615","https://www.threads.com/@shaadios.app","https://www.linkedin.com/company/shaadios-app/","https://x.com/ShaadiOS"]}</script>
 </head><body>
-<header class="bar solid"><a href="/" class="brand"><img src="/img/logo/logo-horizontal.svg" alt="ShaadiOS" width="150" height="35"></a><nav><a href="/#tools">The tools</a><a href="/#help">Find help</a><a href="/#screens">The app</a><a href="/guides/">Guides</a><a class="pill" href="/early-access">Get early access</a></nav></header>
-
-<main>
-<div class="wrap center" style="padding:64px 20px 24px">
-<div class="eyebrow">Features</div>
-<h1>Everything ShaadiOS<sup class="tm">&trade;</sup> does.</h1>
-<p class="sub" style="max-width:38em;margin:0 auto">Small tools that reduce friction between two people, for every chapter of a relationship.</p>
+<header class="bar solid"><a href="/" class="brand"><img src="/img/logo/logo-horizontal.svg" alt="ShaadiOS" width="150" height="35"></a><nav onclick="if(event.target.closest('a')){var h=this.parentNode;h.classList.remove('open');h.querySelector('.menu-btn').setAttribute('aria-expanded','false')}"><a href="/about">About</a><a href="/features">Features</a><a href="/tutorials">Tutorials</a><a href="/#help">Find help</a><a href="/guides/">Blog</a><a class="pill" href="/early-access">Get the app</a></nav><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="var o=this.parentNode.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span></button></header>
+<link rel="canonical" href="https://shaadios.app/features">
+<style>
+.fx{max-width:1240px;margin:0 auto;padding:28px 20px 72px}
+.fx-hero,.pv-wrap,.fx-faq{padding:0}
+.fx-hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:min(640px,78vh)}
+.fx-hero h1{font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:1.02;margin:0 0 16px}
+.fx-hero .lead{font-size:1.15rem;line-height:1.6;color:var(--muted);max-width:28em;margin:0}
+.fan{position:relative;height:min(560px,70vh);display:flex;justify-content:center;align-items:center}
+.fan .phone-frame{position:absolute;width:min(236px,30vw)}
+.fan .l{transform:translateX(-62%) rotate(-8deg) scale(.88);opacity:.96}
+.fan .r{transform:translateX(62%) rotate(8deg) scale(.88);opacity:.96}
+.fan .c{z-index:2}
+.fan::before{content:"";position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(233,183,190,.55),rgba(201,216,190,.35) 60%,transparent);filter:blur(12px)}
+.fx .jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 18px}
+.fb{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:center;margin:28px 0;padding:clamp(22px,4vw,44px);border-radius:36px;background:#fff;box-shadow:0 18px 50px -34px rgba(90,60,45,.5);scroll-margin-top:84px}
+.fb:nth-of-type(even){grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.fb:nth-of-type(even) .vis{order:2}
+.vis{position:relative;border-radius:28px;background:var(--t);min-height:440px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:28px}
+.vis.phones .phone-frame{width:min(236px,56vw);position:relative;z-index:2}
+.vis.phones.n2 .phone-frame{transform:translateX(-27%) rotate(-3deg)}
+.vis.phones.n2 .phone-frame.back{position:absolute;z-index:1;transform:translateX(40%) rotate(5deg) scale(.88);opacity:.97}
+.vis.photo{padding:0}
+.vis.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.vis.card img{width:100%;max-width:460px;border-radius:22px;box-shadow:0 24px 50px -20px rgba(60,35,25,.35)}
+.txt h2{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.05;margin:0 0 22px}
+.tl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 22px}
+.tl li{display:flex;gap:12px;align-items:flex-start;line-height:1.45;font-size:.98rem;color:var(--muted)}
+.tl b{display:block;color:var(--ink);font-size:1.02rem;margin-bottom:1px}
+.tl .i,.pv .i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--t,#F6F0EA);display:grid;place-items:center;font-size:1.15rem}
+.tl a{font-weight:700;text-decoration:none;white-space:nowrap}
+.txt .note{margin:20px 0 0;font-size:.86rem;color:var(--muted)}
+.pv-wrap{margin:56px 0 0;text-align:center}
+.pv-wrap h2,.fx-faq h2,.fx-end h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 10px}
+.pv{list-style:none;padding:0;margin:26px 0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+.pv li{background:#fff;border-radius:22px;padding:18px 20px;display:grid;grid-template-columns:40px 1fr;gap:2px 14px;align-items:center;box-shadow:0 10px 30px -22px rgba(90,60,45,.5);--t:#FFF0D9}
+.pv li .i{grid-row:span 2}
+.pv li b{font-size:1.02rem}
+.pv li span:last-child{color:var(--muted);font-size:.94rem;line-height:1.4}
+.fx-faq{max-width:780px;margin:64px auto 0}
+.fx-faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 20px;margin-bottom:10px}
+.fx-faq summary{font-weight:700;cursor:pointer}
+.fx-faq details p{margin:.7em 0 0;color:var(--muted)}
+.fx-end{text-align:center;margin:72px 0 0;padding:44px 20px;border-radius:36px;background:linear-gradient(135deg,#FDE3DA,#ECE6F8 55%,#E3F1E6)}
+.fx-end .meta{color:var(--muted);font-size:.9rem;margin:14px 0 0}
+@media (max-width:900px){
+  .fx-hero{grid-template-columns:1fr;min-height:0;text-align:center;gap:10px}
+  .fx-hero .lead{margin:0 auto}
+  .fx-hero .stores{justify-content:center}
+  .fan{height:440px}
+  .fan .phone-frame{width:190px}
+  .fb,.fb:nth-of-type(even){grid-template-columns:1fr;border-radius:28px}
+  .fb:nth-of-type(even) .vis{order:0}
+  .vis{min-height:360px}
+  .vis.photo{min-height:300px}
+  .pv{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .tl,.pv{grid-template-columns:1fr}
+  .fan{height:380px}.fan .phone-frame{width:160px}
+  .vis.phones .phone-frame{width:200px}
+}
+</style>
+<main class="fx">
+<section class="fx-hero">
+<div>
+<p class="kicker">Features</p>
+<h1>Everything ShaadiOS<sup class="tm">&trade;</sup> does</h1>
+<p class="lead">One calm app for couples, parents and two homes. Everything stays Only me until you choose to share it.</p>
+<div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=app.shaadios" rel="noopener"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><small>Android</small>Get it on Google Play</span></a><a class="store" href="https://testflight.apple.com/join/9mwm9ZHD" rel="noopener"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><small>iPhone</small>Join on TestFlight</span></a></div>
 </div>
-
-<section style="padding-top:20px"><div class="wrap">
-<div class="video-slot reveal"><div><div style="font-size:2.4rem">▶</div><strong>App walkthrough</strong><br><span class="small">Video coming soon</span></div></div>
-</div></section>
-
-<section class="tint"><div class="wrap">
-<h2 class="center">How it works</h2>
-<div class="grid g3 howto">
-<div class="card reveal"><h3>Pick your chapter</h3><p>Married, engaged, separated or co-parenting. One honest question at sign-up shapes the whole app.</p></div>
-<div class="card reveal"><h3>Invite if you want</h3><p>Use it on your own, or invite a partner or co-parent to share just the parts you choose.</p></div>
-<div class="card reveal"><h3>Small rituals, big difference</h3><p>Daily one-tap moments, quarterly check-ins, reminders, and help when you need it.</p></div>
-</div></div></section>
-
-<section><div class="wrap">
-<h2 class="center">Tools for the things that matter</h2>
-<div class="grid g3" style="margin-top:28px">
-<div class="card reveal"><div class="ic">📅</div><h3>Life calendar &amp; reminders</h3><p>Birthdays, anniversaries, bills, school events and handoffs, with nudges that respect quiet hours.</p></div>
-<div class="card reveal"><div class="ic">💚</div><h3>Quarterly check-ins</h3><p>Six gentle questions, two minutes, one honest picture of how things are going, with no scorekeeping.</p></div>
-<div class="card reveal"><div class="ic">☀️</div><h3>&ldquo;How&rsquo;s today going?&rdquo;</h3><p>One tap to log a good day, a deep talk or a hard moment. Over time it becomes your shared story.</p></div>
-<div class="card reveal"><div class="ic">👶</div><h3>Co-parenting hub</h3><p>Custody and visitation days, school, vaccinations and shared expenses, kept separate from each parent&rsquo;s private space.</p></div>
-<div class="card reveal"><div class="ic">🗂️</div><h3>Document vault</h3><p>Marriage certificate, health records, insurance and school papers, encrypted and in one place.</p></div>
-<div class="card reveal"><div class="ic">📒</div><h3>Event &amp; moment log</h3><p>A calm, dated record of what happened. Private journal entries stay private.</p></div>
-<div class="card reveal"><div class="ic">🤝</div><h3>Concierge support</h3><p>Reach counselling, mediation or a family-law consult before things escalate. Priced clearly before you book.</p></div>
-<div class="card reveal"><div class="ic">🔒</div><h3>Privacy controls</h3><p>Face ID lock, hide your journal from your partner, and export or delete everything at any time.</p></div>
-<div class="card reveal"><div class="ic">🔄</div><h3>Life changes, your data stays</h3><p>Switch chapters any time and the app adapts without starting over.</p></div>
-</div></div></section>
-
-<section class="tint"><div class="wrap">
-<h2 class="center">A look inside</h2>
-<div class="shots" style="margin-top:28px">
-<figure class="reveal"><img src="/img/status-picker.png" alt="Choose your chapter screen" loading="lazy"><figcaption>Choose your chapter</figcaption></figure>
-<figure class="reveal"><img src="/img/home-married.png" alt="Married home screen" loading="lazy"><figcaption>Married</figcaption></figure>
-<figure class="reveal"><img src="/img/home-unmarried.png" alt="Engaged home screen" loading="lazy"><figcaption>Engaged</figcaption></figure>
-<figure class="reveal"><img src="/img/home-divorced.png" alt="New chapter home screen" loading="lazy"><figcaption>New chapter</figcaption></figure>
-<figure class="reveal"><img src="/img/home-divorcedparent.png" alt="Co-parenting home screen" loading="lazy"><figcaption>Co-parenting</figcaption></figure>
-<figure class="reveal"><img src="/img/hero-welcome.png" alt="Welcome screen" loading="lazy"><figcaption>Welcome</figcaption></figure>
-</div></div></section>
-
-<section><div class="wrap center">
-<h2>Be among the first.</h2>
-<p class="sub">ShaadiOS is open for free early access on Android and iPhone. Try it, and help decide what comes next.</p>
-<a class="btn" href="/early-access">Get early access</a>
-</div></section>
+<div class="fan" aria-hidden="true">
+<figure class="phone-frame l"><img src="/img/story/shot-parenting.webp" alt="" width="600" height="1299"></figure>
+<figure class="phone-frame c"><img src="/img/story/shot-today.webp" alt="" width="600" height="1299"></figure>
+<figure class="phone-frame r"><img src="/img/story/shot-messages.webp" alt="" width="600" height="1299"></figure>
+</div>
+</section>
+<div class="jump" role="navigation" aria-label="On this page"><a href="#everyday">Every day</a><a href="#kids">The kids</a><a href="#two-homes">Two homes</a><a href="#couples">Couples</a><a href="#help">Help, whenever you want it</a><a href="#privacy">Privacy</a><a href="#questions">Questions</a></div>
+<section class="fb reveal" id="everyday" style="--t:#FDE3DA"><div class="vis phones n1"><figure class="phone-frame"><img src="/img/story/shot-today.webp" alt="The ShaadiOS Today screen: where the kids are, the next handover, and the day’s plan" width="600" height="1299" loading="lazy"></figure></div><div class="txt"><p class="eyebrow">Every day</p><h2>The small things, in one calm place.</h2><ul class="tl"><li><span class="i" aria-hidden="true">☀️</span><span><b>Today</b>Where the kids are and what&rsquo;s next.</span></li><li><span class="i" aria-hidden="true">📅</span><span><b>One calendar</b>Your plans and the kids&rsquo; days, in one view.</span></li><li><span class="i" aria-hidden="true">🎂</span><span><b>Special dates</b>Birthdays and anniversaries, with reminders.</span></li><li><span class="i" aria-hidden="true">🪔</span><span><b>Festivals</b>Guides and kathas, added to your calendar.</span></li><li><span class="i" aria-hidden="true">📥</span><span><b>Inbox</b>Replies, messages and booking updates, together.</span></li><li><span class="i" aria-hidden="true">📖</span><span><b>Reads</b>Short, gentle reads for your chapter.</span></li></ul></div></section><section class="fb reveal" id="kids" style="--t:#E2EEF8"><div class="vis phones n2"><figure class="phone-frame"><img src="/img/story/shot-parenting.webp" alt="The Parenting screen: the children, where they are today, and their activities" width="600" height="1299" loading="lazy"></figure><figure class="phone-frame back"><img src="/img/story/shot-moments.webp" alt="The Moments screen: photos of the children, shared or kept private" width="600" height="1299" loading="lazy"></figure></div><div class="txt"><p class="eyebrow">The kids</p><h2>Their days, shared by the grown-ups who care.</h2><ul class="tl"><li><span class="i" aria-hidden="true">🩺</span><span><b>Kids&rsquo; details</b>Health, school, insurance and vaccinations.</span></li><li><span class="i" aria-hidden="true">🎒</span><span><b>The kids&rsquo; schedule</b>Classes and school runs, with who&rsquo;s doing what.</span></li><li><span class="i" aria-hidden="true">🏫</span><span><b>School calendar</b>State holidays, exams and parent-teacher meetings.</span></li><li><span class="i" aria-hidden="true">📸</span><span><b>Scan a circular</b>Snap it, and the dates go onto the calendar.</span></li><li><span class="i" aria-hidden="true">🖼️</span><span><b>Moments</b>Photos of the kids, shared when you choose.</span></li><li><span class="i" aria-hidden="true">📁</span><span><b>Files</b>Documents and key facts, Only me by default.</span></li></ul></div></section><section class="fb reveal" id="two-homes" style="--t:#E3F1E6"><div class="vis phones n2"><figure class="phone-frame"><img src="/img/story/shot-messages.webp" alt="The Messages screen: messages with a PDF and a photo attached" width="600" height="1299" loading="lazy"></figure><figure class="phone-frame back"><img src="/img/story/shot-expenses.webp" alt="The Expenses screen: the balance, and each shared cost with its status" width="600" height="1299" loading="lazy"></figure></div><div class="txt"><p class="eyebrow">Two homes</p><h2>Two homes, one calm plan for the kids.</h2><ul class="tl"><li><span class="i" aria-hidden="true">🗓️</span><span><b>The schedule</b>Alternate weeks, 2-2-3 and more. <a href="/schedule-planner">Try the planner&nbsp;&rarr;</a></span></li><li><span class="i" aria-hidden="true">🔄</span><span><b>Ask for a change</b>Swap days or hours, with a reply-by time.</span></li><li><span class="i" aria-hidden="true">💬</span><span><b>Messages</b>Calm and on record, with a tone check.</span></li><li><span class="i" aria-hidden="true">💸</span><span><b>Shared expenses</b>Agreed splits and receipts; settle up in your own bank or UPI app.</span></li><li><span class="i" aria-hidden="true">🤝</span><span><b>Handovers</b>A time-stamped check-in at each pickup and drop-off.</span></li><li><span class="i" aria-hidden="true">📞</span><span><b>Calls</b>Audio and video, with no phone numbers shared.</span></li><li><span class="i" aria-hidden="true">📝</span><span><b>Schedule log</b>Time-stamped notes; corrections are added, never written over.</span></li><li><span class="i" aria-hidden="true">📄</span><span><b>Records to export</b>A PDF and data file, exactly as saved.</span></li><li><span class="i" aria-hidden="true">🔑</span><span><b>Share with a professional</b>A read-only link and PIN, for 7, 30 or 90 days.</span></li></ul></div></section><section class="fb reveal" id="couples" style="--t:#F8E4EC"><div class="vis photo"><img src="/img/photos/hero-couple.jpg" alt="A couple smiling, foreheads touching, in warm sunlight" loading="lazy"></div><div class="txt"><p class="eyebrow">Couples</p><h2>Small rituals for the busy years.</h2><ul class="tl"><li><span class="i" aria-hidden="true">💞</span><span><b>Check-in</b>Six gentle statements, answered privately.</span></li><li><span class="i" aria-hidden="true">🌤️</span><span><b>How&rsquo;s today going?</b>One tap a day, with an optional 8&nbsp;pm nudge.</span></li><li><span class="i" aria-hidden="true">📷</span><span><b>Memories</b>Photos of your life together, Only me until shared.</span></li><li><span class="i" aria-hidden="true">🔗</span><span><b>Partner link</b>Share only what you choose; linking alone shares nothing.</span></li></ul></div></section><section class="fb reveal" id="help" style="--t:#ECE6F8"><div class="vis card"><img src="/img/story/peek-explore.webp" alt="Find help in the app: services by topic, such as a mediator or a couples counsellor" width="960" height="720" loading="lazy"></div><div class="txt"><p class="eyebrow">Help, whenever you want it</p><h2>The right person, one tap away.</h2><ul class="tl"><li><span class="i" aria-hidden="true">🧭</span><span><b>Find help</b>Verified counsellors, mediators, therapists and more.</span></li><li><span class="i" aria-hidden="true">📆</span><span><b>Book a session</b>Pick up to three times; the team confirms within 24 hours.</span></li><li><span class="i" aria-hidden="true">🙋</span><span><b>Concierge</b>A real person on our team, in a private chat.</span></li><li><span class="i" aria-hidden="true">✨</span><span><b>Alter Ego</b>A private AI helper; chats stay on your phone.</span></li><li><span class="i" aria-hidden="true">🌙</span><span><b>Whispers</b>An anonymous community; posts are checked first.</span></li><li><span class="i" aria-hidden="true">🆘</span><span><b>SOS</b>Emergency numbers for your country, in one tap.</span></li></ul><p class="note">Advocates are listed for contact only, never ranked or booked. Alter Ego is not a lawyer or a therapist.</p></div></section>
+<section class="pv-wrap reveal" id="privacy"><p class="eyebrow">Private by design</p><h2>Yours, not ours.</h2>
+<ul class="pv"><li><span class="i" aria-hidden="true">🔒</span><b>Only me by default</b><span>Sharing always asks first.</span></li><li><span class="i" aria-hidden="true">📱</span><b>App lock</b><span>Face ID or your passcode.</span></li><li><span class="i" aria-hidden="true">🙈</span><b>No screenshots</b><span>On messages and the schedule log.</span></li><li><span class="i" aria-hidden="true">🛡️</span><b>Stored in India</b><span>Encrypted, in transit and at rest.</span></li><li><span class="i" aria-hidden="true">💛</span><b>Never sold</b><span>No ads, ever.</span></li><li><span class="i" aria-hidden="true">📦</span><b>Yours to take</b><span>Download your data or delete your account.</span></li></ul>
+<a class="btn alt" href="/security">How we keep it private &rarr;</a>
+</section>
+<section class="fx-faq" id="questions"><h2>Questions</h2>
+<details><summary>Is ShaadiOS free?</summary><p>Yes. Everything is free during early access. When memberships start, the price and a free trial are shown in the app before you pay anything. Sessions with professionals are always priced before you book.</p></details><details><summary>Do we both need the app?</summary><p>No. ShaadiOS works for one person on their own. Linking with a partner or co-parent is optional, and nothing is shared by linking alone.</p></details><details><summary>What if the other parent isn&rsquo;t on ShaadiOS yet?</summary><p>Much of ShaadiOS works on your own: the calendar, the kids&rsquo; details, files and the schedule log. Shared parts such as messages, calls and change requests start once you link accounts.</p></details><details><summary>Can messages or records be changed later?</summary><p>No. Messages, handovers, calls and the schedule log can&rsquo;t be edited or deleted. Corrections to the log are added as a note, so the record always shows what was written and when.</p></details><details><summary>Are calls recorded?</summary><p>No. Calls are encrypted end to end and never recorded or stored. The app keeps only the call details: when it rang, who answered and how long you talked.</p></details><details><summary>Can a professional see our records?</summary><p>Only if you share them. You create a read-only link and PIN, choose the sections and the period, and can stop it at any time.</p></details><details><summary>Is ShaadiOS a law firm or a therapy service?</summary><p>No. ShaadiOS is an app. It connects you with independent professionals; ShaadiOS itself does not give legal advice or clinical treatment.</p></details><details><summary>Which phones and countries?</summary><p>Android on Google Play, and iPhone through TestFlight while the App Store version is on its way. ShaadiOS is available in India, the UAE, Canada, Australia and New Zealand.</p></details>
+</section>
+<section class="fx-end reveal"><h2>Ready when you are</h2>
+<div class="stores center"><a class="store" href="https://play.google.com/store/apps/details?id=app.shaadios" rel="noopener"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><small>Android</small>Get it on Google Play</span></a><a class="store" href="https://testflight.apple.com/join/9mwm9ZHD" rel="noopener"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><small>iPhone</small>Join on TestFlight</span></a></div>
+<p class="meta">Free during early access in India, the UAE, Canada, Australia and New Zealand.</p>
+</section>
 </main>
-
-<footer><div class="wrap cols">
-<div><picture><source srcset="/img/logo/logo-stacked-cream.svg" media="(prefers-color-scheme: dark)"><img src="/img/logo/logo-stacked.svg" alt="ShaadiOS" width="108" height="70"></picture>
-<p>One app for every chapter of a relationship.</p>
-<p class="small">ShaadiOS is not a law firm, a medical provider or a substitute for therapy. In an emergency call 112.</p></div>
-<div><strong>Explore</strong><br><a href="/#tools">The tools</a><a href="/features">Features</a><a href="/contact">Contact</a><a href="/partners">For professionals</a><a href="mailto:support@shaadios.app">support@shaadios.app</a></div>
-<div><strong>Legal</strong><br><a href="/privacy">Privacy policy</a><a href="/terms">Terms of service</a><a href="/refund">Refund &amp; cancellation</a><a href="/delete-account">Delete your account</a></div>
-<div><strong>Follow us</strong><br><div class="social"><a href="https://www.instagram.com/shaadios.app/" target="_blank" rel="noopener me" aria-label="ShaadiOS on Instagram" title="Instagram"><svg aria-hidden="true" focusable="false" fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.facebook.com/profile.php?id=1288207277718615" target="_blank" rel="noopener me" aria-label="ShaadiOS on Facebook" title="Facebook"><svg aria-hidden="true" focusable="false" fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.threads.com/@shaadios.app" target="_blank" rel="noopener me" aria-label="ShaadiOS on Threads" title="Threads"><svg aria-hidden="true" focusable="false" fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a><a href="https://www.linkedin.com/company/shaadios-app/" target="_blank" rel="noopener me" aria-label="ShaadiOS on LinkedIn" title="LinkedIn"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><mask id="li-cut-4"><rect width="24" height="24" fill="#fff"/><circle cx="6.3" cy="6.4" r="1.65" fill="#000"/><rect x="4.9" y="9.2" width="2.8" height="9.8" fill="#000"/><path fill="#000" d="M9.6 9.2h2.7v1.4c.5-.9 1.7-1.7 3.4-1.7 2.9 0 3.6 1.9 3.6 4.4V19h-2.8v-5.2c0-1.3-.3-2.4-1.7-2.4-1.5 0-2.4 1-2.4 2.5V19H9.6z"/></mask></defs><rect width="24" height="24" rx="3.5" mask="url(#li-cut-4)"/></svg>
-</a><a href="https://x.com/ShaadiOS" target="_blank" rel="noopener me" aria-label="ShaadiOS on X" title="X"><svg aria-hidden="true" focusable="false" fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a></div></div>
-</div>
-<div class="wrap small" style="margin-top:24px">&copy; 2026 ShaadiOS&trade;. All rights reserved. ShaadiOS&trade; is a trademark (application pending).</div>
-</footer><script src="/script.js" defer></script></body></html>
+<footer class="foot"><img src="/img/logo/logo-horizontal.svg" alt="ShaadiOS" width="160" height="37" loading="lazy"><div class="social"><a href="https://www.instagram.com/shaadios.app/" target="_blank" rel="noopener me" aria-label="ShaadiOS on Instagram" style="--i:url(/img/icons/instagram.svg)"></a><a href="https://www.facebook.com/profile.php?id=1288207277718615" target="_blank" rel="noopener me" aria-label="ShaadiOS on Facebook" style="--i:url(/img/icons/facebook.svg)"></a><a href="https://www.threads.com/@shaadios.app" target="_blank" rel="noopener me" aria-label="ShaadiOS on Threads" style="--i:url(/img/icons/threads.svg)"></a><a href="https://www.linkedin.com/company/shaadios-app/" target="_blank" rel="noopener me" aria-label="ShaadiOS on LinkedIn" style="--i:url(/img/icons/linkedin.svg)"></a><a href="https://x.com/ShaadiOS" target="_blank" rel="noopener me" aria-label="ShaadiOS on X" style="--i:url(/img/icons/x.svg)"></a></div><nav class="f-links" aria-label="More from ShaadiOS"><a href="/features">Features</a><a href="/tutorials">Tutorials</a><a href="/guides/">Blog</a><a href="/founding">Founding members</a><a href="/schedule-planner">Schedule planner</a><a href="/about">About</a><a href="/partners">For professionals</a><a href="/contact">Contact</a><a href="/security">Privacy &amp; security</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a><a href="/delete-account">Delete account</a></nav><p class="help">In danger? Call 112 &middot; Women Helpline 181 &middot; Childline 1098 &middot; Tele-MANAS 14416 &middot; Outside India, your local emergency number. ShaadiOS&trade; is not a law firm, a medical provider or an emergency service. AI features give general guidance, not legal, medical or therapeutic advice.</p><p class="copy-r">&copy; 2026 ShaadiOS&trade;. All rights reserved. ShaadiOS&trade; is a trademark (application pending). Photos: Unsplash; people shown are models.</p></footer><script src="/script.js?v=e2769b03" defer></script></body></html>

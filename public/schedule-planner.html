@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custody schedule planner: alternate weeks, 2-2-3 and more — ShaadiOS</title>
+<meta name="description" content="A free custody schedule planner: pick alternate weeks, 2-2-3, weekdays and weekends or every other weekend, and see the next eight weeks and the days in each home over a year.">
+<meta property="og:title" content="Custody schedule planner: alternate weeks, 2-2-3 and more — ShaadiOS"><meta property="og:description" content="A free custody schedule planner: pick alternate weeks, 2-2-3, weekdays and weekends or every other weekend, and see the next eight weeks and the days in each home over a year.">
+<meta property="og:image" content="https://shaadios.app/img/logo/logo-stacked.png"><meta property="og:type" content="website"><meta property="og:site_name" content="ShaadiOS"><meta property="og:image:width" content="2000"><meta property="og:image:height" content="1317"><meta property="og:image:alt" content="ShaadiOS logo: two interlocking rings in rose and sage"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Custody schedule planner: alternate weeks, 2-2-3 and more — ShaadiOS"><meta name="twitter:description" content="A free custody schedule planner: pick alternate weeks, 2-2-3, weekdays and weekends or every other weekend, and see the next eight weeks and the days in each home over a year."><meta name="twitter:image" content="https://shaadios.app/img/logo/logo-stacked.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/img/logo/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=c029113e"><link rel="stylesheet" href="/story.css?v=1aa046ff"><link rel="stylesheet" href="/site.css?v=7ad7f1ef"><meta name="color-scheme" content="light">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ShaadiOS","url":"https://shaadios.app/","logo":"https://shaadios.app/img/logo/logo-stacked.png","email":"support@shaadios.app","sameAs":["https://www.instagram.com/shaadios.app/","https://www.facebook.com/profile.php?id=1288207277718615","https://www.threads.com/@shaadios.app","https://www.linkedin.com/company/shaadios-app/","https://x.com/ShaadiOS"]}</script>
+</head><body>
+<header class="bar solid"><a href="/" class="brand"><img src="/img/logo/logo-horizontal.svg" alt="ShaadiOS" width="150" height="35"></a><nav onclick="if(event.target.closest('a')){var h=this.parentNode;h.classList.remove('open');h.querySelector('.menu-btn').setAttribute('aria-expanded','false')}"><a href="/about">About</a><a href="/features">Features</a><a href="/tutorials">Tutorials</a><a href="/#help">Find help</a><a href="/guides/">Blog</a><a class="pill" href="/early-access">Get the app</a></nav><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="var o=this.parentNode.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span></button></header>
+<link rel="canonical" href="https://shaadios.app/schedule-planner">
+<meta name="color-scheme" content="light">
+<style>
+/* Guides are always light, whatever the phone's dark mode, for easy long reading. */
+html:root{--bg:#FFFBF6;--bg2:#EFE5DA;--ink:#2F2622;--muted:#6E5F57;--line:#E7DDD2;--card:#FFFFFF;color-scheme:light}
+@media (prefers-color-scheme: dark){html:root{--bg:#FFFBF6;--bg2:#EFE5DA;--ink:#2F2622;--muted:#6E5F57;--line:#E7DDD2;--card:#FFFFFF}}
+body{background:
+  radial-gradient(900px 520px at 110% -8%, rgba(242,186,190,.38), transparent 60%),
+  radial-gradient(760px 520px at -12% 18%, rgba(178,214,186,.34), transparent 62%),
+  radial-gradient(700px 600px at 108% 58%, rgba(207,195,240,.30), transparent 62%),
+  radial-gradient(800px 520px at -10% 92%, rgba(250,214,160,.34), transparent 62%),
+  #FFFBF6;color:var(--ink)}
+header.site{background:rgba(255,251,246,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.guide{max-width:760px}
+.guide .kicker{display:inline-block;color:#8B4A3A;background:#FDE3DA;border-radius:999px;padding:5px 12px;font-weight:600;font-size:.82rem;letter-spacing:.02em;margin:0 0 14px}
+.guide h1{line-height:1.08}
+.guide .lead{font-size:1.18rem;line-height:1.6;color:#5A4840}
+.guide p,.guide li{line-height:1.75;font-size:1.05rem}
+.guide figure{margin:22px 0 26px}
+.guide figure img{width:100%;height:auto;display:block;border-radius:26px;box-shadow:0 14px 40px -18px rgba(90,60,45,.35)}
+.guide figure.hero{display:block;padding:0}
+.guide figure.hero img{border-radius:32px;aspect-ratio:16/10;object-fit:cover;object-position:50% 22%}
+.guide figure.art img{aspect-ratio:4/3;object-fit:cover;object-position:50% 25%}
+.guide figure.small{max-width:520px;margin-left:auto;margin-right:auto}
+.guide .toc{border:0;border-radius:22px;padding:18px 22px;margin:26px 0;background:rgba(255,255,255,.75);box-shadow:0 8px 30px -20px rgba(90,60,45,.4)}
+.guide .toc ol{margin:8px 0 0;padding-left:20px}
+.guide .toc a{text-decoration:none;color:#B5452F}
+.guide .sec{background:rgba(255,255,255,.7);border-radius:28px;padding:6px 24px 14px;margin:22px 0;box-shadow:0 10px 36px -24px rgba(90,60,45,.45)}
+.guide h2{scroll-margin-top:80px;font-size:1.75rem;margin-top:1.1em}
+.guide .sec-rules ol{list-style:none;padding:0;counter-reset:r;display:grid;gap:12px}
+.guide .sec-rules ol li{counter-increment:r;position:relative;padding:16px 16px 16px 64px;border-radius:20px;background:var(--c,#FDE3DA)}
+.guide .sec-rules ol li::before{content:counter(r);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;color:#8B4A3A}
+.guide .sec-rules ol li:nth-child(7n+1){--c:#FDE3DA}.guide .sec-rules ol li:nth-child(7n+2){--c:#E3F1E6}.guide .sec-rules ol li:nth-child(7n+3){--c:#ECE6F8}
+.guide .sec-rules ol li:nth-child(7n+4){--c:#FFF0D9}.guide .sec-rules ol li:nth-child(7n+5){--c:#E2EEF8}.guide .sec-rules ol li:nth-child(7n+6){--c:#F8E4EC}.guide .sec-rules ol li:nth-child(7n+7){--c:#E8F2DE}
+.guide .tip{border:0;padding:14px 18px;border-radius:18px;background:#E3F1E6}
+.guide .note{border:0;padding:14px 18px;border-radius:18px;background:#FFF4E2;font-size:.95rem;color:#6B5444}
+.guide .hi{border:0;border-radius:28px;padding:8px 24px 16px;margin-top:30px;background:linear-gradient(135deg,#FFF0D9,#FDE3DA)}
+.guide .cta{border:0;border-radius:28px;padding:26px;margin:36px 0;background:linear-gradient(135deg,#ECE6F8,#E3F1E6)}
+.guide details{background:rgba(255,255,255,.75);border-radius:16px;padding:14px 18px;margin:10px 0}
+.guide summary{font-weight:600;cursor:pointer}
+.guide .meta{font-size:.88rem;color:var(--muted)}
+.guide.gh{max-width:1120px}
+.gh .lead{max-width:36em}
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.g-card{display:flex;flex-direction:column;background:#fff;border-radius:26px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 14px 40px -26px rgba(90,60,45,.55);transition:transform .25s,box-shadow .25s}
+.g-card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -26px rgba(90,60,45,.6)}
+.g-card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%;display:block}
+.g-card .g-k{margin:18px 22px 6px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--sage,#6F8F76)}
+.g-card .g-t{margin:0 22px 24px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.5rem;line-height:1.12}
+.g-card.feat{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center}
+.g-card.feat img{aspect-ratio:16/10;height:100%}
+.g-card.feat .g-t{font-size:clamp(1.8rem,3vw,2.5rem)}
+@media (max-width:860px){.g-grid{grid-template-columns:1fr 1fr}.g-card.feat{grid-template-columns:1fr}}
+@media (max-width:560px){.g-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.guide .sec{padding:4px 16px 12px;border-radius:22px}}
+/* Blog structure (18 Dec 2026): byline, key takeaways, an app card mid-article, more to read; the hub's topic filters */
+.g-card .g-k,.g-card .g-t{display:block}
+.g-card[hidden]{display:none}
+.g-card.feat{margin-top:22px}
+.guide .crumbs a{color:var(--muted)}
+.guide .byline{display:flex;align-items:center;gap:12px;margin:18px 0 6px;font-size:.98rem;line-height:1.35;font-weight:600}
+.guide .byline img{width:40px;height:40px;border-radius:50%;background:#fff;padding:6px;box-shadow:0 6px 16px -10px rgba(90,60,45,.6)}
+.guide .byline small{font-weight:400;color:var(--muted);font-size:.88rem}
+.guide .takeaways{border-radius:24px;padding:18px 24px 10px;margin:26px 0;background:#FFF4E2;border-left:5px solid #E8B04B}
+.guide .tk-h{margin:0 0 4px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:#8B6A2E}
+.guide .takeaways ul{margin:0;padding-left:20px}
+.guide .takeaways li{margin:6px 0}
+.guide .appcard{display:flex;gap:16px;align-items:flex-start;border-radius:24px;padding:20px 22px;margin:22px 0;background:linear-gradient(135deg,#ECE6F8,#E3F1E6)}
+.guide .appcard img{flex:none;width:44px;height:auto;margin-top:6px}
+.guide .appcard p{margin:0 0 6px;line-height:1.55}
+.guide .appcard .ac-t{font-weight:700}
+.guide .appcard a{font-weight:700;color:#B5452F;text-decoration:none}
+.guide .related{margin-top:44px}
+.guide .related h2{margin-bottom:0}
+.g-grid.rel{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.g-grid.rel .g-k{margin:14px 16px 4px}
+.g-grid.rel .g-t{margin:0 16px 18px;font-size:1.2rem}
+.g-filter{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.g-filter[hidden]{display:none}
+.g-filter button{font:600 .92rem/1.2 'DM Sans',system-ui,sans-serif;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.g-filter button:hover{border-color:var(--ink)}
+.g-filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#F6F0EA}
+.gh .g-h{font-size:1.7rem;margin:40px 0 0}
+@media (max-width:640px){.g-grid.rel{grid-template-columns:1fr}}
+</style>
+<style>
+.guide.pl{max-width:900px}
+.pl .form{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;background:rgba(255,255,255,.85);border-radius:26px;padding:20px 22px;margin:22px 0;box-shadow:0 10px 36px -24px rgba(90,60,45,.45)}
+.pl .form label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+.pl .form input,.pl .form select{font:inherit;font-weight:400;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#2a2320;width:100%;box-sizing:border-box}
+.pl .form .full{grid-column:1/-1}
+.pl .sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:10px 0 6px}
+.pl .sum div{background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 6px 22px -16px rgba(90,60,45,.5)}
+.pl .sum b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:2.1rem;line-height:1.1}
+.pl .sum .a b{color:#7A5AB5}.pl .sum .b b{color:#23857E}
+.pl .sum small{color:var(--muted)}
+.pl .bar{height:10px;border-radius:99px;background:#BFE3DF;overflow:hidden;margin:10px 0 18px}
+.pl .bar span{display:block;height:100%;background:#B9A4E0}
+.pl .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.pl .dow{text-align:center;font-size:.78rem;font-weight:700;color:var(--muted);padding-bottom:2px}
+.pl .day{border-radius:12px;min-height:62px;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;font-size:.8rem}
+.pl .day .n{font-weight:700}
+.pl .day .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.85}
+.pl .p0{background:#E7DEF7;color:#4B3480}.pl .p1{background:#D3EEEB;color:#175E58}
+.pl .before{background:rgba(255,255,255,.5);color:#B7A99D}
+.pl .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
+.pl .cta{border-radius:28px;padding:22px 24px;margin:30px 0;background:linear-gradient(135deg,#ECE6F8,#E3F1E6)}
+@media (max-width:640px){.pl .form{grid-template-columns:1fr}.pl .sum{grid-template-columns:1fr 1fr}.pl .sum .m{grid-column:1/-1}.pl .day{min-height:48px;padding:4px 5px;font-size:.72rem}.pl .day .t{display:none}}
+@media print{header.bar,footer,.pl .form,.pl .actions,.pl .cta,.pl .kicker{display:none!important}body{background:#fff!important}.pl .day,.pl .sum div{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<main class="wrap legal guide pl">
+<p class="kicker">Free tool</p>
+<h1>Custody schedule planner</h1>
+<p class="lead">Pick a pattern and a start date to see the next eight weeks, and how the days add up over a year. It&rsquo;s free, and nothing you type leaves this page.</p>
+<div class="form">
+<label class="full">Pattern
+<select id="pattern">
+<option value="alt">Alternate weeks: 7 days each, switching every week</option>
+<option value="223">2-2-3: short blocks, weekends alternate</option>
+<option value="52">Weekdays and weekends: school week in one home, weekends in the other</option>
+<option value="eow">Every other weekend: weekdays in one home, alternate weekends in the other</option>
+</select></label>
+<label>First parent&rsquo;s name <input id="nameA" maxlength="24" placeholder="Parent A" autocomplete="off"></label>
+<label>Second parent&rsquo;s name <input id="nameB" maxlength="24" placeholder="Parent B" autocomplete="off"></label>
+<label>Starts on <input id="start" type="date"></label>
+<label>Who has the first day? <select id="first"><option value="a" id="optA">Parent A</option><option value="b" id="optB">Parent B</option></select></label>
+</div>
+<h2>A year from the start date</h2>
+<div class="sum">
+<div class="a"><small id="sumA">Parent A</small><b id="daysA">0</b><small><span id="pctA">0%</span> of the days</small></div>
+<div class="b"><small id="sumB">Parent B</small><b id="daysB">0</b><small><span id="pctB">0%</span> of the days</small></div>
+<div class="m"><small>Changes of home</small><b id="moves">0</b><small>a month, on average</small></div>
+</div>
+<div class="bar" aria-hidden="true"><span id="barA"></span></div>
+<h2>The next eight weeks</h2>
+<div class="grid" id="grid" aria-label="The next eight weeks"></div>
+<div class="actions"><button class="btn alt" type="button" id="print">Print or save as PDF</button><span class="meta">Each day shows the home the kids are in that day.</span></div>
+<section class="cta"><h2>Keep the schedule in ShaadiOS<sup class="tm">&trade;</sup></h2>
+<p>The same patterns, plus festivals and special days that override the plan, change requests with a reply-by time, handover check-ins, and one calendar you both see.</p>
+<div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=app.shaadios" rel="noopener"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><small>Android</small>Get it on Google Play</span></a><a class="store" href="https://testflight.apple.com/join/9mwm9ZHD" rel="noopener"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><small>iPhone</small>Join on TestFlight</span></a></div>
+</section>
+<p class="meta">A planning aid, not legal advice. Any agreement or order that applies to your family comes first.</p>
+</main>
+<script>
+(function () {
+  var SEQ_223 = [0,0,1,1,0,0,0,1,1,0,0,1,1,1], DAY = 86400000;
+  var $ = function (id) { return document.getElementById(id); };
+  var parse = function (k) { return new Date(+k.slice(0,4), +k.slice(5,7) - 1, +k.slice(8,10)); };
+  var key = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  var mondayOf = function (d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)); };
+  var addDays = function (d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); };
+  var days = function (a, b) { return Math.round((b - a) / DAY); };
+  // 0 = whoever has the first day, 1 = the other parent (same rules as the app).
+  function slot(pattern, start, d) {
+    var i = ((days(start, d) % 14) + 14) % 14;
+    var week = Math.round((mondayOf(d) - mondayOf(start)) / (7 * DAY));
+    var weekend = d.getDay() === 0 || d.getDay() === 6;
+    if (pattern === 'alt') return i < 7 ? 0 : 1;
+    if (pattern === '223') return SEQ_223[i];
+    if (pattern === '52') return weekend ? 1 : 0;
+    return weekend && ((week % 2) + 2) % 2 === 0 ? 1 : 0;
+  }
+  var today = new Date(); today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  $('start').value = key(addDays(today, (8 - today.getDay()) % 7));
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function names() {
+    return [$('nameA').value.trim() || 'Parent A', $('nameB').value.trim() || 'Parent B'];
+  }
+  function draw() {
+    var pattern = $('pattern').value, nm = names();
+    var start = $('start').value ? parse($('start').value) : today;
+    var firstIsA = $('first').value === 'a';
+    var who = function (d) { var s = slot(pattern, start, d); return (s === 0) === firstIsA ? 0 : 1; };
+    $('optA').textContent = nm[0]; $('optB').textContent = nm[1];
+    // The next 8 weeks, Monday first. Days before the start date stay blank, as in the app.
+    var grid = $('grid'); grid.textContent = '';
+    ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function (w) {
+      var h = document.createElement('div'); h.className = 'dow'; h.textContent = w; grid.appendChild(h);
+    });
+    var first = mondayOf(start);
+    for (var n = 0; n < 56; n++) {
+      var d = addDays(first, n), cell = document.createElement('div');
+      var num = document.createElement('span'); num.className = 'n';
+      num.textContent = (d.getDate() === 1 || n === 0 ? MONTHS[d.getMonth()] + ' ' : '') + d.getDate();
+      cell.appendChild(num);
+      if (d < start) { cell.className = 'day before'; }
+      else {
+        var p = who(d); cell.className = 'day p' + p;
+        var tag = document.createElement('span'); tag.className = 't'; tag.textContent = nm[p];
+        cell.appendChild(tag);
+        cell.title = d.toDateString() + ': ' + nm[p];
+      }
+      grid.appendChild(cell);
+    }
+    // A year from the start date: days in each home, and how often the kids move.
+    var count = [0, 0], moves = 0, prev = null;
+    for (var k = 0; k < 365; k++) {
+      var q = who(addDays(start, k)); count[q]++;
+      if (prev !== null && q !== prev) moves++;
+      prev = q;
+    }
+    $('sumA').textContent = nm[0]; $('sumB').textContent = nm[1];
+    $('daysA').textContent = count[0]; $('daysB').textContent = count[1];
+    $('pctA').textContent = Math.round(count[0] / 3.65) + '%'; $('pctB').textContent = Math.round(count[1] / 3.65) + '%';
+    $('moves').textContent = Math.round(moves / 12 * 10) / 10;
+    $('barA').style.width = (count[0] / 3.65) + '%';
+  }
+  ['pattern', 'start', 'first', 'nameA', 'nameB'].forEach(function (id) {
+    $(id).addEventListener('input', draw); $(id).addEventListener('change', draw);
+  });
+  $('print').addEventListener('click', function () { window.print(); });
+  draw();
+})();
+</script>
+<footer class="foot"><img src="/img/logo/logo-horizontal.svg" alt="ShaadiOS" width="160" height="37" loading="lazy"><div class="social"><a href="https://www.instagram.com/shaadios.app/" target="_blank" rel="noopener me" aria-label="ShaadiOS on Instagram" style="--i:url(/img/icons/instagram.svg)"></a><a href="https://www.facebook.com/profile.php?id=1288207277718615" target="_blank" rel="noopener me" aria-label="ShaadiOS on Facebook" style="--i:url(/img/icons/facebook.svg)"></a><a href="https://www.threads.com/@shaadios.app" target="_blank" rel="noopener me" aria-label="ShaadiOS on Threads" style="--i:url(/img/icons/threads.svg)"></a><a href="https://www.linkedin.com/company/shaadios-app/" target="_blank" rel="noopener me" aria-label="ShaadiOS on LinkedIn" style="--i:url(/img/icons/linkedin.svg)"></a><a href="https://x.com/ShaadiOS" target="_blank" rel="noopener me" aria-label="ShaadiOS on X" style="--i:url(/img/icons/x.svg)"></a></div><nav class="f-links" aria-label="More from ShaadiOS"><a href="/features">Features</a><a href="/tutorials">Tutorials</a><a href="/guides/">Blog</a><a href="/founding">Founding members</a><a href="/schedule-planner">Schedule planner</a><a href="/about">About</a><a href="/partners">For professionals</a><a href="/contact">Contact</a><a href="/security">Privacy &amp; security</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a><a href="/delete-account">Delete account</a></nav><p class="help">In danger? Call 112 &middot; Women Helpline 181 &middot; Childline 1098 &middot; Tele-MANAS 14416 &middot; Outside India, your local emergency number. ShaadiOS&trade; is not a law firm, a medical provider or an emergency service. AI features give general guidance, not legal, medical or therapeutic advice.</p><p class="copy-r">&copy; 2026 ShaadiOS&trade;. All rights reserved. ShaadiOS&trade; is a trademark (application pending). Photos: Unsplash; people shown are models.</p></footer><script src="/script.js?v=e2769b03" defer></script></body></html>

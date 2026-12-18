@@ -87,8 +87,9 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var btn = f.querySelector('button[type=submit]');
-      if (btn) { btn.disabled = true; btn.textContent = 'Joining…'; }
-      f.querySelector('input[name=page]').value = location.pathname;
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      var pg = f.querySelector('input[name=page]');
+      if (pg) pg.value = location.pathname;
       fetch(f.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f)) })
         .then(function () { location.href = f.dataset.next || '/thanks'; })
         .catch(function () { f.submit(); });

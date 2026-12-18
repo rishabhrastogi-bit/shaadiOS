@@ -4,7 +4,7 @@
   --rose:#E9B7BE; --rose-deep:#C27B7E; --sage-deep:#6F8F76; --gold:#C9A24B; --accent:#D9583F;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:72px}  /* menu links land below the header */
 html,body{margin:0;background:var(--night);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif}
 body{overflow-x:hidden}
 #scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
@@ -31,7 +31,7 @@ body{overflow-x:hidden}
 .eyebrow{letter-spacing:.2em;text-transform:uppercase;font-size:.76rem;font-weight:700;color:#D9CFC2;opacity:.85;margin:0 0 16px}
 h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.02;margin:0 0 16px}
 .cap h1,.cap h2,.cap .big{text-shadow:0 4px 40px rgba(0,0,0,.65)}
-h1{font-size:clamp(2.4rem,5.4vw,4.6rem)}
+h1{font-size:clamp(2.4rem,5.4vw,4.6rem);text-wrap:balance}
 h2{font-size:clamp(2.2rem,5vw,4.2rem)}
 h1 em,h2 em{font-style:italic;color:#E9D2B8}
 .lead{font-size:clamp(1.02rem,1.8vw,1.25rem);line-height:1.6;color:var(--muted);margin:0 0 10px;text-shadow:0 2px 20px rgba(0,0,0,.8)}
@@ -212,6 +212,8 @@ form.waitlist button{padding:14px 26px;border-radius:999px;border:0;background:v
 .cta.ghost{background:transparent;color:var(--ink);border:1.5px solid rgba(244,239,234,.7)}
 .hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
 .hero-cta a{pointer-events:auto}
+.launch{display:inline-flex;align-items:center;gap:9px;margin:18px 0 0;font-size:.92rem;font-weight:500;opacity:.92}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#7CC48B;box-shadow:0 0 0 4px rgba(124,196,139,.28)}
 #content em{font-style:normal;color:var(--rose-deep)}
 .app-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
 .map{list-style:none;padding:6px 20px;margin:26px 0 0;background:var(--card);border:1px solid var(--line);border-radius:22px;max-width:560px}
@@ -381,3 +383,240 @@ form.waitlist button{padding:14px 26px;border-radius:999px;border:0;background:v
 .aio .map{margin-top:0}
 @media(max-width:860px){.aio{grid-template-columns:1fr;gap:24px}}
 @media (prefers-reduced-motion:reduce){.peek .scr img{transition:none}}
+
+/* ---- 18 Dec 2026: more pictures, less text, one look with the other pages ---- */
+/* Menu on phones: the links fold into a button next to "Get the app" (the other pages have the same) */
+.menu-btn{display:none}
+@media(max-width:860px){
+  .bar nav{margin-left:auto}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:42px;height:42px;margin-left:10px;padding:0;border-radius:50%;
+    border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.9}
+  .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;position:relative;transition:transform .25s,background .25s}
+  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+  .menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+  .bar.open .menu-btn span{background:transparent}
+  .bar.open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+  .bar.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+  .bar.open nav{position:absolute;top:calc(100% + 8px);left:12px;right:12px;flex-direction:column;align-items:stretch;gap:2px;background:#FFFBF6;
+    border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 24px 60px rgba(47,38,34,.22);animation:menu-in .2s ease}
+  .bar.open nav a:not(.pill){display:block;padding:13px 14px;border-radius:14px;font-size:1.02rem;color:var(--dark)}
+  .bar.open nav a.pill{display:block;text-align:center;margin-top:6px;padding:13px 18px;background:var(--dark);color:var(--cream)!important}
+}
+@keyframes menu-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* Content fades up as it scrolls in (immersive.js adds .rv / .in) */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* Why: the two numbers sit under the journey */
+/* same width as the green band above them (it spans four of the five steps) */
+.stats.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:calc((100% - 12px) * .8);margin-top:24px}
+
+/* The check-in, one question at a time */
+.ci-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,72px);align-items:center}
+.ci-wrap .checkin{margin-top:0;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,30px);box-shadow:0 24px 60px -36px rgba(47,38,34,.45);min-height:250px;align-content:start}
+.ci-top{display:flex;align-items:center;gap:14px}
+.ci-step{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--sage-deep);white-space:nowrap}
+.ci-bar{flex:1;height:6px;border-radius:6px;background:#EFE5DA;overflow:hidden}
+.ci-bar i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:linear-gradient(90deg,#8FB096,var(--rose-deep));border-radius:6px;transition:width .4s ease}
+.ci-wrap .checkin .q{border:0;padding:0;background:none}
+.ci-wrap .checkin .q p{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.15;font-weight:600;margin:4px 0 18px}
+.checkin.js .q{display:none}
+.checkin.js .q.on{display:block;animation:ci-in .45s ease}
+@keyframes ci-in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.ci-wrap .opts button{padding:11px 18px;font-size:.98rem}
+.checkin .result .again{display:inline-block;margin-top:12px;font:700 .92rem/1.2 'DM Sans',system-ui,sans-serif;background:transparent;border:1.5px solid rgba(47,38,34,.45);color:var(--dark);border-radius:999px;padding:9px 16px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.checkin.js .q.on{animation:none}}
+
+/* Find help: the real app screen beside the words */
+.help-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center}
+.help-vis{position:relative;display:flex;justify-content:center;padding:20px}
+.help-vis::before{content:"";position:absolute;inset:-4% -6%;border-radius:50%;background:radial-gradient(closest-side,rgba(233,183,190,.5),rgba(201,216,190,.32) 60%,transparent);filter:blur(10px)}
+.help-vis img{position:relative;width:min(460px,100%);height:auto;border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 60px -24px rgba(60,35,25,.35);transform:rotate(-2deg)}
+
+/* In India and abroad: the time now in the five countries; private by design in four lines.
+   The clocks always fit (founder, 18 Dec: the times spilled out of their boxes): five in a row where there is
+   room (480px+), otherwise three over two, centred, never a lonely fifth box; the time and city sized to their
+   own box (cqi), "pm" small, the sun or moon beside the city. No colour fade: the night boxes are dark at once. */
+.clocks{container:clocks/inline-size;list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.clocks li{flex:0 0 calc((100% - 20px) / 3);min-width:0;container-type:inline-size;border-radius:18px;padding:14px 8px;background:#FFF6E6;border:1px solid #F1E3C8;text-align:center}
+@container clocks (min-width:480px){.clocks li{flex-basis:calc((100% - 40px) / 5)}}
+.clocks b{display:block;font-size:.8rem;font-size:clamp(.7rem,15cqi,.8rem);color:var(--soft);font-weight:700;white-space:nowrap}
+.clocks b::after{content:" \2600\FE0E";color:#D9A441}
+.clocks .tm{display:block;margin-top:4px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.5rem;font-size:clamp(1.05rem,29cqi,1.6rem);line-height:1.1;color:var(--dark);white-space:nowrap}
+.clocks .tm small{margin-left:.15em;font:600 .5em/1 'DM Sans',system-ui,sans-serif;letter-spacing:.02em}
+.clocks li.night{background:#2F2622;border-color:#2F2622}
+.clocks li.night b{color:#CBBBAE}.clocks li.night .tm{color:#F6F0EA}
+.clocks li.night b::after{content:" \263E";color:#E8D9A8}
+.priv{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.priv li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:600;color:var(--dark);font-size:.98rem;line-height:1.3}
+.priv .i{flex:none;width:38px;height:38px;border-radius:50%;background:#F6F0EA;display:grid;place-items:center;font-size:1.1rem}
+@media(max-width:860px){
+  .ci-wrap,.help-grid{grid-template-columns:1fr}
+  .stats.two{grid-template-columns:1fr 1fr;max-width:none}
+  .help-vis img{transform:none}
+}
+@media(max-width:560px){.stats.two{grid-template-columns:1fr}.priv{grid-template-columns:1fr}}
+
+/* ---- The first screen before the 3D story has loaded, and in place of it (no WebGL, or it could not
+   load: index.html and immersive.js add .no3d). The headline is there from the first paint either way. ---- */
+html:not(.ready3d) .cap.hero{opacity:1}
+.brand .lite-logo{display:none}
+html.no3d,html.no3d body{background:var(--cream)}
+.no3d #scene,.no3d .vignette,.no3d .light-veil,.no3d .mark-reveal,.no3d .logo-reveal,.no3d .road-scenes,.no3d .progress,.no3d .cap:not(.hero){display:none!important}
+.no3d #story{height:100vh;height:100svh;background:radial-gradient(42% 38% at 18% 22%,rgba(233,183,190,.42),transparent 70%),radial-gradient(40% 36% at 84% 30%,rgba(201,216,190,.5),transparent 70%),radial-gradient(50% 40% at 50% 100%,rgba(240,201,160,.38),transparent 70%),var(--cream)}
+.no3d .captions{position:absolute;height:100vh;height:100svh}
+.no3d .cap.hero{opacity:1!important;top:50%;--dy:0px!important}
+.no3d .cap.hero:not(.cue-cap)::before{content:"";display:block;width:min(170px,36vw);aspect-ratio:3184/2088;margin:0 auto 22px;background:url(mark.svg) center/contain no-repeat}
+.no3d .cap h1{color:var(--dark);text-shadow:none}
+.no3d .cap h1 em{color:var(--rose-deep)}
+.no3d .cap .eyebrow{color:var(--sage-deep);opacity:1}
+.no3d .launch,.no3d .cue{color:var(--soft)}
+.no3d .cta.ghost{color:var(--dark);border-color:rgba(47,38,34,.32)}
+.no3d .bar{background:rgba(246,240,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);color:var(--dark)}
+.no3d .bar nav a{color:var(--dark)}
+.no3d .pill{background:var(--dark);color:var(--cream)!important}
+.no3d .brand img:not(.lite-logo){display:none}
+.no3d .brand .lite-logo{display:block}
+@media(max-width:860px){.no3d .cap.hero:not(.cue-cap){top:calc(50% + 30px)!important;transform:translateY(-50%)!important}}
+
+/* ---- 18 Dec 2026 (2): each moment beside the real app screen that sorts it. The butterfly lands on the
+   highlighted part of the screen (.ph-spot) and the answer appears. immersive.js moves .mo (--dy). ---- */
+.scene.m .mo{position:absolute;left:50%;top:50%;z-index:1;width:min(1040px,86vw);display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:clamp(28px,5vw,84px);align-items:center;transform:translate(-50%,calc(-50% + var(--dy,0px)))}
+.scene .mo figcaption.moment{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;max-width:540px;justify-self:end;transform:none}
+.moment .when{display:flex;align-items:center;gap:10px}
+.moment .w-ic{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);font-size:1.05rem;letter-spacing:0}
+/* the phone: a frame, the status bar (time of the moment), and the screen picture below it (600x1230) */
+.ph{position:relative;justify-self:start;padding:9px;border-radius:48px;background:#211A16;box-shadow:0 44px 80px -34px rgba(60,35,25,.5),inset 0 0 0 2px #3A2F29}
+.ph-scr{position:relative;height:min(70vh,620px);aspect-ratio:600/1300;border-radius:39px;overflow:hidden;background:#F4EFF9;isolation:isolate}
+.ph-bar{position:absolute;inset:0 0 auto;height:5.4%;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 9% 0 12%;
+  font:700 clamp(9px,1.5vh,13px)/1 'DM Sans',system-ui,sans-serif;color:#2F2622}
+.ph-bar::before{content:"";position:absolute;left:50%;top:24%;width:29%;height:58%;border-radius:20px;background:#211A16;transform:translateX(-50%)}
+.ph-bar i{width:3.4em;height:1em;opacity:.85;background:currentColor;-webkit-mask:var(--sb) center/contain no-repeat;mask:var(--sb) center/contain no-repeat;
+  --sb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 10'%3E%3Crect x='0' y='6' width='2' height='4' rx='.6'/%3E%3Crect x='3' y='4' width='2' height='6' rx='.6'/%3E%3Crect x='6' y='2' width='2' height='8' rx='.6'/%3E%3Cpath d='M15 9.6 11.6 6a4.9 4.9 0 0 1 6.8 0zM10.2 4.6a6.9 6.9 0 0 1 9.6 0l-.9 1a5.6 5.6 0 0 0-7.8 0z'/%3E%3Crect x='22.5' y='1.5' width='10' height='7' rx='2' fill='none' stroke='%23000' stroke-width='1'/%3E%3Crect x='24' y='3' width='6.5' height='4' rx='1'/%3E%3C/svg%3E")}
+.ph-scr > img{position:absolute;left:0;bottom:0;width:100%;height:94.6%;object-fit:cover;object-position:top}
+/* The story's photo rule (.scene img: absolute, inset 0, zoomed 1.08) must not reach the phone: it put the
+   screen under the status bar, zoomed it (the spots missed) and laid the notification icon over its text. */
+.scene .ph img{transform:none;will-change:auto}
+.scene .ph-scr > img{top:auto;right:auto}
+.scene .note img{position:static;inset:auto}
+/* the part of the screen that does it: a ring (buttons, tiles) or a rounded bar (rows) */
+.ph-spot{position:absolute;z-index:3;left:var(--x);top:calc(5.4% + var(--y) * .946);width:17%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  box-shadow:0 0 0 3px rgba(217,88,63,.9),0 0 0 10px rgba(217,88,63,.16);opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .45s .15s,transform .6s .15s cubic-bezier(.3,1.5,.5,1)}
+.ph-spot.wide{width:92%;aspect-ratio:auto;height:var(--h,8.5%);border-radius:16px}
+.scene.solved .ph-spot{opacity:1;transform:translate(-50%,-50%) scale(1);animation:spot 2.4s .8s ease-in-out infinite}
+@keyframes spot{50%{box-shadow:0 0 0 3px rgba(217,88,63,.9),0 0 0 16px rgba(217,88,63,0)}}
+/* the anniversary: the phone's lock screen, where the real reminder arrives (text as the app sends it) */
+.ph.lock .ph-scr{background:radial-gradient(70% 45% at 25% 18%,rgba(255,236,214,.9),transparent 70%),radial-gradient(70% 55% at 85% 85%,rgba(201,216,190,.85),transparent 70%),linear-gradient(165deg,#E9B7BE,#F0C9A0)}
+.ph.lock .ph-bar{color:#fff}
+.lk-date{position:absolute;inset:11.5% 0 auto;margin:0;text-align:center;font:600 clamp(10px,1.7vh,14px)/1 'DM Sans',system-ui,sans-serif;color:rgba(255,255,255,.95)}
+.lk-time{position:absolute;inset:15% 0 auto;margin:0;text-align:center;font:700 clamp(46px,9.5vh,84px)/1 'DM Sans',system-ui,sans-serif;letter-spacing:-.02em;color:#fff}
+.note{position:absolute;left:5%;right:5%;top:40.5%;display:flex;gap:.7em;align-items:flex-start;padding:.85em .9em;border-radius:1.4em;background:rgba(255,253,249,.86);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 30px rgba(60,35,25,.18);font:400 clamp(9px,1.45vh,12.5px)/1.3 'DM Sans',system-ui,sans-serif;color:#2F2622;
+  opacity:0;transform:translateY(-16px) scale(.96);transition:opacity .5s .05s,transform .7s .05s cubic-bezier(.2,1.3,.4,1)}
+.note img{flex:none;width:2.5em;height:2.5em;padding:.3em;border-radius:.65em;background:#fff;object-fit:contain}
+.n-tx{flex:1;display:block}.n-tx b{display:block;font-weight:700}
+.n-now{flex:none;color:#8A7464;font-size:.9em}
+.scene.solved .note{opacity:1;transform:none}
+/* the notification is ringed itself, so the ring always fits it (the hidden .ph-spot still guides the butterfly) */
+.ph.lock .ph-spot{display:none}
+.note img{width:2.2em;height:2.2em}
+.note .n-tx b{padding-right:2.4em}
+.n-now{position:absolute;top:.85em;right:.95em}
+.scene.solved .ph.lock .note{box-shadow:0 12px 30px rgba(60,35,25,.18),0 0 0 3px rgba(217,88,63,.9),0 0 0 10px rgba(217,88,63,.16);animation:note-ring 2.4s .8s ease-in-out infinite}
+@keyframes note-ring{50%{box-shadow:0 12px 30px rgba(60,35,25,.18),0 0 0 3px rgba(217,88,63,.9),0 0 0 16px rgba(217,88,63,0)}}
+@media (prefers-reduced-motion:reduce){.scene.solved .ph.lock .note{animation:none}}
+@media(max-width:860px){
+  .scene.m .mo{width:min(92vw,460px);grid-template-columns:1fr;gap:16px;justify-items:center}
+  .scene .mo figcaption.moment{justify-self:stretch;max-width:none;padding:18px 20px 20px;border-radius:24px}
+  .ph{order:-1;justify-self:center;padding:7px;border-radius:38px}
+  .ph-scr{height:min(43vh,380px);border-radius:31px}
+  /* the phone is 43vh tall here (70vh on wide screens): its type scales with it */
+  .ph-bar{font-size:clamp(7px,.95vh,10px)}
+  .lk-date{font-size:clamp(7px,1.05vh,10px)}
+  .lk-time{font-size:clamp(28px,5.8vh,54px)}
+  .note{font-size:clamp(6.5px,.9vh,9px)}
+  .moment .when{margin-bottom:8px;font-size:.72rem}
+  .moment .w-ic{width:28px;height:28px;font-size:.9rem}
+  .moment .q{font-size:clamp(1.4rem,6.2vw,1.9rem)}
+  .moment .a{margin-top:12px;font-size:.96rem}
+}
+@media (prefers-reduced-motion:reduce){.scene.solved .ph-spot{animation:none}.note,.ph-spot{transition:none}}
+
+/* ---- 18 Dec 2026 (3): Where are you right now? The five chapters as one overlapping deck of photo cards.
+   A tab, a card behind, the arrows or a swipe brings a chapter to the front; the deck turns on its own
+   until someone picks one (never with Reduce Motion). home.js sets --d (place) and --ad (distance). ---- */
+.chx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"head stage" "tabs stage" "panel stage";grid-template-rows:auto auto 1fr;
+  column-gap:clamp(28px,5vw,72px);align-items:start}
+.chx-head{grid-area:head}
+.chx-head .lead{max-width:520px}
+.chx-tabs{grid-area:tabs;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chx-tabs button{font:600 .95rem/1.2 'DM Sans',system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(47,38,34,.16);background:var(--card);color:var(--dark);
+  cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.chx-tabs button:hover{border-color:var(--dark)}
+.chx-tabs button[aria-selected="true"]{background:var(--dark);border-color:var(--dark);color:var(--cream)}
+.chx-tabs button:focus-visible,.deck-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chx-panels{grid-area:panel;margin-top:22px}
+.chx-panel{background:var(--card);border-radius:24px;padding:24px 26px;box-shadow:0 24px 60px -40px rgba(47,38,34,.45)}
+.chx-panel[hidden]{display:none}
+.chx-panel.in{animation:chx-in .5s ease}
+@keyframes chx-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chx-panel h3{margin:0 0 12px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(1.6rem,2.4vw,2rem);line-height:1.1;color:var(--dark)}
+.chx-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chx-panel li{position:relative;padding-left:20px;line-height:1.45;color:var(--dark)}
+.chx-panel li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.chx-go{display:inline-block;margin-top:16px;color:var(--accent);font-weight:700;text-decoration:none}
+.chx-go:hover{text-decoration:underline}
+.chx-stage{grid-area:stage;align-self:center}
+.deck{position:relative;height:clamp(400px,40vw,500px);touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.deck .card{position:absolute;left:50%;top:50%;width:clamp(200px,20vw,270px);aspect-ratio:640/856;margin:0;border-radius:24px;overflow:hidden;background:var(--tint);cursor:pointer;
+  box-shadow:0 0 0 5px #FFFBF6,0 36px 60px -30px rgba(47,38,34,.6);
+  transform:translate(-50%,-50%) translateX(calc(var(--d,0) * 34%)) translateY(calc(var(--ad,0) * 4%)) rotate(calc(var(--d,0) * 7deg)) scale(calc(1 - var(--ad,0) * .1));
+  transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .75s}
+.deck .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.deck .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,16,12,0) 55%,rgba(24,16,12,.7) 100%)}
+.deck .card figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;color:#fff;font-weight:700;font-size:1rem;text-shadow:0 1px 8px rgba(0,0,0,.35);transition:opacity .4s}
+.deck .card:not(.on){filter:saturate(.8) brightness(.95)}
+.deck .card:not(.on) figcaption{opacity:0}  /* cards behind are half covered: only the front one is labelled */
+.deck .card.on{cursor:default}
+.deck-nav{display:flex;justify-content:center;gap:12px;margin-top:6px}
+.deck-nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(47,38,34,.16);background:var(--card);color:var(--dark);font:500 1.6rem/1 'DM Sans',system-ui,sans-serif;
+  padding:0 0 3px;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .2s}
+.deck-nav button:hover{border-color:var(--dark);transform:translateY(-1px)}
+@media(max-width:860px){
+  .chx{grid-template-columns:1fr;grid-template-areas:"head" "tabs" "stage" "panel";grid-template-rows:none}
+  .chx-tabs{gap:6px}
+  .chx-tabs button{padding:9px 13px;font-size:.9rem}
+  .chx-stage{margin-top:18px}
+  .deck{height:min(84vw,390px)}
+  .deck .card{width:min(46vw,220px)}
+  .deck .card figcaption{font-size:.9rem;left:12px;bottom:10px}
+  .chx-panels{margin-top:14px}
+}
+@media (prefers-reduced-motion:reduce){.deck .card{transition:none}.chx-panel.in{animation:none}}
+
+/* Tutorials on the home page: four how-tos, each a phone screen you can open on /tutorials */
+.learn-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
+.learn-head h2{margin-bottom:0}
+.learn-head .more-g{margin:0 0 8px}
+.learn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.lc{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--dark);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px 16px 18px;
+  transition:transform .25s,box-shadow .25s}
+.lc:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(47,38,34,.45)}
+.lc-ph{display:block;height:250px;margin:0 0 12px;border-radius:18px;overflow:hidden;
+  background:radial-gradient(60% 60% at 20% 10%,rgba(242,186,190,.45),transparent 70%),radial-gradient(60% 60% at 90% 90%,rgba(178,214,186,.45),transparent 70%),#F7F1EA}
+.lc-ph img{display:block;width:62%;height:auto;margin:18px auto 0;border-radius:18px 18px 0 0;border:5px solid #211A16;border-bottom:0;box-shadow:0 16px 30px -18px rgba(47,38,34,.6);transition:transform .5s ease}
+.lc:hover .lc-ph img{transform:translateY(-6px)}
+.lc-k{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--sage-deep)}
+.lc-t{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.35rem;line-height:1.12}
+.lc-n{margin-top:auto;padding-top:6px;font-size:.9rem;font-weight:700;color:var(--accent)}
+@media(max-width:1080px){.learn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  .learn{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(66vw,250px);overflow-x:auto;scroll-snap-type:x mandatory;
+    margin-left:calc(-1 * clamp(16px,6vw,96px));margin-right:calc(-1 * clamp(16px,6vw,96px));padding:4px clamp(16px,6vw,96px) 14px;scrollbar-width:none}
+  .learn::-webkit-scrollbar{display:none}
+  .lc{scroll-snap-align:center}
+  .lc-ph{height:210px}
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy & security — ShaadiOS</title>
+<meta name="description" content="How ShaadiOS keeps family data private: Only me by default, stored in India and encrypted, private calls, app lock, and never sold.">
+<meta property="og:title" content="Privacy & security — ShaadiOS"><meta property="og:description" content="How ShaadiOS keeps family data private: Only me by default, stored in India and encrypted, private calls, app lock, and never sold.">
+<meta property="og:image" content="https://shaadios.app/img/logo/logo-stacked.png"><meta property="og:type" content="website"><meta property="og:site_name" content="ShaadiOS"><meta property="og:image:width" content="2000"><meta property="og:image:height" content="1317"><meta property="og:image:alt" content="ShaadiOS logo: two interlocking rings in rose and sage"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Privacy & security — ShaadiOS"><meta name="twitter:description" content="How ShaadiOS keeps family data private: Only me by default, stored in India and encrypted, private calls, app lock, and never sold."><meta name="twitter:image" content="https://shaadios.app/img/logo/logo-stacked.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/img/logo/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=c029113e"><link rel="stylesheet" href="/story.css?v=1aa046ff"><link rel="stylesheet" href="/site.css?v=7ad7f1ef"><meta name="color-scheme" content="light">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ShaadiOS","url":"https://shaadios.app/","logo":"https://shaadios.app/img/logo/logo-stacked.png","email":"support@shaadios.app","sameAs":["https://www.instagram.com/shaadios.app/","https://www.facebook.com/profile.php?id=1288207277718615","https://www.threads.com/@shaadios.app","https://www.linkedin.com/company/shaadios-app/","https://x.com/ShaadiOS"]}</script>
+</head><body>
+<header class="bar solid"><a href="/" class="brand"><img src="/img/logo/logo-horizontal.svg" alt="ShaadiOS" width="150" height="35"></a><nav onclick="if(event.target.closest('a')){var h=this.parentNode;h.classList.remove('open');h.querySelector('.menu-btn').setAttribute('aria-expanded','false')}"><a href="/about">About</a><a href="/features">Features</a><a href="/tutorials">Tutorials</a><a href="/#help">Find help</a><a href="/guides/">Blog</a><a class="pill" href="/early-access">Get the app</a></nav><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="var o=this.parentNode.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span></button></header>
+<link rel="canonical" href="https://shaadios.app/security">
+<style>
+.sx{max-width:1080px;margin:0 auto;padding:44px 20px 80px}
+.sx-hero,.ctl{padding:0}
+.sx-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.sx-hero h1{font-size:clamp(2.4rem,5vw,3.9rem);line-height:1.04;margin:0 0 16px}
+.sx-hero .lead{font-size:1.12rem;line-height:1.6;color:var(--muted);max-width:30em;margin:0}
+.demo{border-radius:32px;padding:clamp(24px,4vw,40px);background:linear-gradient(135deg,#FDE3DA,#ECE6F8 55%,#E3F1E6);display:grid;place-items:center;min-height:360px}
+.entry{width:min(360px,100%);background:#FFFDF9;border-radius:24px;padding:20px;box-shadow:0 24px 60px -24px rgba(60,35,25,.35);position:relative}
+.entry .t{font-weight:700;font-size:1.05rem;margin:0 0 2px}
+.entry .m{font-size:.85rem;color:var(--muted);margin:0 0 16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#F3ECE4;border-radius:999px;padding:4px}
+.seg button{font:600 .92rem/1 'DM Sans',system-ui,sans-serif;border:0;background:transparent;color:var(--ink);padding:10px 8px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgba(47,38,34,.12)}
+.ask{margin:14px 0 0;padding:14px;border-radius:16px;background:#F6F0EA}
+.ask p{margin:0 0 10px;font-size:.93rem;line-height:1.45}
+.ask .row{display:flex;gap:8px;flex-wrap:wrap}
+.ask .btn{padding:9px 14px;font-size:.88rem}
+.state{margin:12px 0 0;font-size:.85rem;color:var(--muted)}
+.demo-cap{text-align:center;font-size:.88rem;color:var(--muted);margin:12px 0 0}
+.pts{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pts li{background:#fff;border-radius:24px;padding:20px;box-shadow:0 12px 36px -26px rgba(90,60,45,.5)}
+.pts .i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--c);font-size:1.3rem;margin-bottom:12px}
+.pts h3{font-family:'DM Sans',system-ui,sans-serif;font-size:1.02rem;font-weight:700;line-height:1.3;margin:0 0 6px}
+.pts p{margin:0;font-size:.93rem;line-height:1.5;color:var(--muted)}
+.ctl{margin-top:56px;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.ctl h2{font-size:clamp(2rem,3.6vw,2.8rem);margin:0 0 10px}
+.ctl ul{list-style:none;padding:0;margin:0;background:#fff;border-radius:26px;padding:8px 22px;box-shadow:0 12px 36px -26px rgba(90,60,45,.5)}
+.ctl li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line);line-height:1.5;color:var(--muted);font-size:.96rem}
+.ctl li:first-child{border-top:0}
+.ctl li b{display:block;color:var(--ink)}
+.ctl .i{flex:none;width:40px;height:40px;border-radius:50%;background:#F6F0EA;display:grid;place-items:center;font-size:1.1rem}
+.sx .fine{font-size:.88rem;color:var(--muted);margin:28px 0 0}
+@media(max-width:900px){.sx-hero,.ctl{grid-template-columns:1fr;gap:28px}.pts{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.pts{grid-template-columns:1fr}}
+</style>
+<main class="sx">
+<section class="sx-hero">
+<div>
+<p class="kicker">Privacy &amp; security</p>
+<h1>Your family&rsquo;s details stay yours</h1>
+<p class="lead">Here is how ShaadiOS<sup class="tm">&trade;</sup> keeps things private, in plain words. The full detail is in our <a href="/privacy">privacy policy</a>.</p>
+</div>
+<div>
+<div class="demo">
+<div class="entry" id="demo" aria-live="polite">
+<p class="t">Notes for the school meeting</p>
+<p class="m">Today &middot; Files</p>
+<div class="seg" role="group" aria-label="Who can see this"><button type="button" data-v="me" aria-pressed="true">Only me</button><button type="button" data-v="shared" aria-pressed="false">Shared</button></div>
+<div class="ask" hidden><p></p><div class="row"><button type="button" class="btn" data-ok>Yes, change it</button><button type="button" class="btn alt" data-no>Keep it as it is</button></div></div>
+<p class="state">Only you can see this.</p>
+</div>
+</div>
+<p class="demo-cap">Try it: changing who sees something always asks first.</p>
+</div>
+</section>
+<ul class="pts reveal"><li style="--c:#FDE3DA"><span class="i" aria-hidden="true">🔒</span><h3>Only me, until you choose</h3><p>Every entry starts as Only me. Sharing always asks first, and linking accounts shares nothing by itself.</p></li><li style="--c:#E3F1E6"><span class="i" aria-hidden="true">🛡️</span><h3>Stored in India, encrypted</h3><p>On secure servers in Mumbai, encrypted in transit and at rest, wherever you live.</p></li><li style="--c:#ECE6F8"><span class="i" aria-hidden="true">📞</span><h3>Private calls</h3><p>Encrypted end to end, never recorded or stored. Only the call details are kept: when it rang, who answered, how long.</p></li><li style="--c:#E2EEF8"><span class="i" aria-hidden="true">📱</span><h3>Protected on your phone</h3><p>Face ID or passcode lock. No screenshots on messages and the schedule log, and notifications never show the text.</p></li><li style="--c:#FFF0D9"><span class="i" aria-hidden="true">📜</span><h3>Records that stay as written</h3><p>Messages, handovers and calls can&rsquo;t be edited or deleted. Log entries are time-stamped by the server; corrections are added, never written over.</p></li><li style="--c:#F8E4EC"><span class="i" aria-hidden="true">✨</span><h3>AI only when you ask</h3><p>Scans and writing help go to our AI provider, Anthropic, only to give the answer. We don&rsquo;t keep it, and Anthropic may not train on it. Alter Ego chats stay on your phone.</p></li><li style="--c:#E8F2DE"><span class="i" aria-hidden="true">🔑</span><h3>Professionals see only what you share</h3><p>Through a read-only link and PIN you create, for 7, 30 or 90 days. Stop it any time; each opening is logged.</p></li><li style="--c:#FDE3DA"><span class="i" aria-hidden="true">💛</span><h3>Never sold</h3><p>No selling your data, no third-party ads. Children&rsquo;s details are for family logistics only, never advertising.</p></li></ul>
+<section class="ctl reveal"><div><p class="eyebrow">Your controls</p><h2>Always in your hands</h2></div><ul><li><span class="i" aria-hidden="true">📦</span><span><b>Download my data</b>In Settings, any time.</span></li><li><span class="i" aria-hidden="true">🗑️</span><span><b>Delete account</b>In Settings: personal data removed within 30 days, except records the law requires us to keep, such as tax and payment records. <a href="/delete-account">How to delete</a></span></li><li><span class="i" aria-hidden="true">🌙</span><span><b>Whispers</b>Anonymous. Posts are checked before they appear, and you can report or block anyone.</span></li><li><span class="i" aria-hidden="true">✉️</span><span><b>Questions</b><a href="mailto:privacy@shaadios.app">privacy@shaadios.app</a> &middot; grievances: <a href="mailto:grievance@shaadios.app">grievance@shaadios.app</a></span></li></ul></section>
+<p class="fine">No system is perfectly secure. If a data breach ever affects you, we will tell you and the Data Protection Board, as the law requires.</p>
+</main>
+<script>
+(function () {
+  var d = document.getElementById('demo'); if (!d) return;
+  var btns = d.querySelectorAll('.seg button'), ask = d.querySelector('.ask'), q = ask.querySelector('p'), st = d.querySelector('.state'), cur = 'me', want = null;
+  var text = { shared: 'Share this with your partner or co-parent? They will be able to see it.', me: 'Make this Only me? It will no longer be shared.' };
+  var done = { shared: 'Shared with your partner or co-parent.', me: 'Only you can see this.' };
+  btns.forEach(function (b) { b.addEventListener('click', function () {
+    if (b.dataset.v === cur) { ask.hidden = true; return; }
+    want = b.dataset.v; q.textContent = text[want]; ask.hidden = false;
+  }); });
+  ask.querySelector('[data-ok]').addEventListener('click', function () {
+    cur = want; ask.hidden = true; st.textContent = done[cur];
+    btns.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === cur); });
+  });
+  ask.querySelector('[data-no]').addEventListener('click', function () { ask.hidden = true; });
+})();
+</script>
+<footer class="foot"><img src="/img/logo/logo-horizontal.svg" alt="ShaadiOS" width="160" height="37" loading="lazy"><div class="social"><a href="https://www.instagram.com/shaadios.app/" target="_blank" rel="noopener me" aria-label="ShaadiOS on Instagram" style="--i:url(/img/icons/instagram.svg)"></a><a href="https://www.facebook.com/profile.php?id=1288207277718615" target="_blank" rel="noopener me" aria-label="ShaadiOS on Facebook" style="--i:url(/img/icons/facebook.svg)"></a><a href="https://www.threads.com/@shaadios.app" target="_blank" rel="noopener me" aria-label="ShaadiOS on Threads" style="--i:url(/img/icons/threads.svg)"></a><a href="https://www.linkedin.com/company/shaadios-app/" target="_blank" rel="noopener me" aria-label="ShaadiOS on LinkedIn" style="--i:url(/img/icons/linkedin.svg)"></a><a href="https://x.com/ShaadiOS" target="_blank" rel="noopener me" aria-label="ShaadiOS on X" style="--i:url(/img/icons/x.svg)"></a></div><nav class="f-links" aria-label="More from ShaadiOS"><a href="/features">Features</a><a href="/tutorials">Tutorials</a><a href="/guides/">Blog</a><a href="/founding">Founding members</a><a href="/schedule-planner">Schedule planner</a><a href="/about">About</a><a href="/partners">For professionals</a><a href="/contact">Contact</a><a href="/security">Privacy &amp; security</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a><a href="/delete-account">Delete account</a></nav><p class="help">In danger? Call 112 &middot; Women Helpline 181 &middot; Childline 1098 &middot; Tele-MANAS 14416 &middot; Outside India, your local emergency number. ShaadiOS&trade; is not a law firm, a medical provider or an emergency service. AI features give general guidance, not legal, medical or therapeutic advice.</p><p class="copy-r">&copy; 2026 ShaadiOS&trade;. All rights reserved. ShaadiOS&trade; is a trademark (application pending). Photos: Unsplash; people shown are models.</p></footer><script src="/script.js?v=e2769b03" defer></script></body></html>

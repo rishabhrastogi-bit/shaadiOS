@@ -1,0 +1,92 @@
+/* site.css: one look for every page except the home page, matching the home page (website-immersive/immersive.css):
+   the same colours, buttons, store buttons, chips, header, phone menu and footer. build2.py copies it to /site.css
+   and links it last on every page, so it wins over style.css and story.css. Always light, like the home page. */
+:root,html:root{--bg:#FFFBF6;--bg2:#EFE5DA;--ink:#2F2622;--muted:#6E5F57;--line:#E7DDD2;--card:#FFFFFF;
+  --rose:#C27B7E;--sage:#6F8F76;--gold:#C9A24B;--accent:#D9583F;--cream:#F6F0EA;color-scheme:light}
+@media (prefers-color-scheme: dark){:root,html:root{--bg:#FFFBF6;--bg2:#EFE5DA;--ink:#2F2622;--muted:#6E5F57;--line:#E7DDD2;--card:#FFFFFF}}
+body{color:var(--ink);background:
+  radial-gradient(900px 520px at 110% -8%, rgba(242,186,190,.38), transparent 60%),
+  radial-gradient(760px 520px at -12% 18%, rgba(178,214,186,.34), transparent 62%),
+  radial-gradient(700px 600px at 108% 58%, rgba(207,195,240,.30), transparent 62%),
+  radial-gradient(800px 520px at -10% 92%, rgba(250,214,160,.34), transparent 62%),
+  #FFFBF6;min-height:100vh}
+/* short pages on tall screens: the soft colours fill the window once instead of repeating in bands */
+html{background:#FFFBF6}
+/* ...and the footer sits at the bottom of the window instead of halfway up it.
+   Every page is header.bar > main > footer.foot (the <link>/<style> tags between them don't display). */
+body{display:flex;flex-direction:column}
+body>main{flex:1 0 auto;width:100%}
+/* one-message pages (thanks, pledged): the message sits in the middle of the window */
+main.short{display:flex;flex-direction:column;align-items:center;justify-content:center}
+a{color:var(--accent)}
+h1 em,h2 em{font-style:normal;color:var(--rose)}
+/* headings break into even lines; paragraphs don't leave one word alone on the last line */
+h1,h2,h3{text-wrap:balance}
+p,li,summary{text-wrap:pretty}
+
+/* ---- Buttons: the home page's three (filled, outline, store) ---- */
+.btn,form.waitlist button,.pledge button,form button[type=submit]{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--accent);color:#fff;font:700 .98rem/1.2 'DM Sans',system-ui,sans-serif;letter-spacing:normal;padding:13px 22px;
+  border-radius:999px;border:1.5px solid var(--accent);text-decoration:none;cursor:pointer;transition:filter .2s,background .2s,transform .2s}
+.btn:hover,form.waitlist button:hover,.pledge button:hover,form button[type=submit]:hover{filter:brightness(1.06)}
+.btn:active,form button[type=submit]:active{transform:translateY(1px)}
+.btn.alt,.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(47,38,34,.45)}
+.btn.alt:hover,.btn.ghost:hover{background:#fff;border-color:var(--ink);filter:none}
+button[disabled]{opacity:.6;cursor:default}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 0}
+.store{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#F6F0EA;text-decoration:none;padding:11px 20px 11px 16px;
+  border-radius:16px;font-weight:700;font-size:1rem;line-height:1.15;min-width:200px;transition:background .2s,transform .2s}
+.store small{display:block;font-weight:500;font-size:.74rem;opacity:.8;letter-spacing:.02em}
+.store .s-ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.store:hover{background:#000;transform:translateY(-1px)}
+.stores.center{justify-content:center}
+/* Chips: small white pills for jump links, languages and filters (like the home page's chapter buttons) */
+.chip,.langs a,.jump a{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--ink);border:1.5px solid var(--line);
+  border-radius:999px;padding:8px 15px;font:600 .92rem/1.2 'DM Sans',system-ui,sans-serif;text-decoration:none;box-shadow:none;transition:border-color .2s}
+.chip:hover,.langs a:hover,.jump a:hover{border-color:var(--ink)}
+.kicker{display:inline-block;color:#8B4A3A;background:#FDE3DA;border-radius:999px;padding:5px 12px;font-weight:600;font-size:.82rem;letter-spacing:.02em;margin:0 0 14px}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.76rem;font-weight:700;color:var(--sage);margin:0 0 12px}
+
+/* ---- Header (same as the home page once scrolled), with a menu on phones ---- */
+header.bar nav{margin-left:auto}
+.menu-btn{display:none}
+@media(max-width:860px){
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:42px;height:42px;margin-left:10px;padding:0;
+    border-radius:50%;border:1.5px solid rgba(47,38,34,.22);background:transparent;color:#2F2622;cursor:pointer}
+  .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;position:relative;transition:transform .25s,background .25s}
+  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+  .menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+  .open .menu-btn span{background:transparent}
+  .open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+  .open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+  header.bar.open nav{position:absolute;top:calc(100% + 8px);left:12px;right:12px;flex-direction:column;align-items:stretch;gap:2px;
+    background:#FFFBF6;border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 24px 60px rgba(47,38,34,.18);animation:menu-in .2s ease}
+  header.bar.open nav a:not(.pill){display:block;padding:13px 14px;border-radius:14px;font-size:1.02rem;color:#2F2622}
+  header.bar.open nav a:not(.pill):hover{background:#F6F0EA}
+  header.bar.open nav a.pill{display:block;text-align:center;margin-top:6px;padding:13px 18px}
+}
+@keyframes menu-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ---- Footer (same as the home page) ---- */
+footer.foot{display:block;border-top:1px solid var(--line);background:var(--cream);font-size:.9rem;color:var(--muted);
+  padding:56px max(clamp(16px,6vw,96px),calc((100% - 1240px) / 2 + clamp(16px,6vw,96px))) 40px}
+footer.foot img{height:40px;width:auto;margin:0}
+footer.foot .social{display:flex;gap:10px;margin:22px 0}
+footer.foot .social a{width:44px;height:44px;margin:0;border-radius:50%;border:1px solid var(--line);background:#FFFBF6;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);transition:color .2s,border-color .2s,transform .2s}
+footer.foot .social a::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+footer.foot .social a:hover,footer.foot .social a:focus-visible{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+footer.foot .f-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 16px}
+footer.foot .f-links a{display:inline;margin:0;color:var(--muted)}
+footer.foot .f-links a:hover{color:var(--accent)}
+footer.foot .help,footer.foot .copy-r{font-size:.8rem;line-height:1.6;margin:0 0 8px}
+
+/* ---- Shared page pieces ---- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.phone-frame{margin:0;width:min(270px,64vw);border-radius:42px;background:#211A16;padding:9px;box-shadow:0 30px 60px rgba(60,35,25,.22)}
+.phone-frame img{display:block;width:100%;height:auto;aspect-ratio:600/1299;object-fit:cover;border-radius:34px}
+.notice{background:#fff;border:1px solid var(--line);border-left:4px solid var(--rose);border-radius:16px}
+details{border-color:var(--line)}
+input,select,textarea{color:var(--ink)}
+@media(max-width:860px){.store{flex:1 1 200px}}
