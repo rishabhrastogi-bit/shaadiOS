@@ -66,6 +66,19 @@
       cards.forEach(function (c) { c.hidden = t !== 'all' && c.dataset.topic !== t; });
     });
   });
+  // Someone who tapped a family on the home page's switch sees that family's how-tos first, and the first of
+  // them open (remembered in this browser only; FIRST in site-tools/tutorials.py).
+  var FIRST = {"married:no":["today","only-me","add-in-words","look","find-help"],"married:expecting":["add-in-words","today","only-me","find-help","look"],"married:yes":["add-in-words","photos","today","only-me","find-help","expenses"],"together:no":["today","add-in-words","only-me","look","find-help"],"together:expecting":["add-in-words","today","only-me","find-help","look"],"together:yes":["photos","add-in-words","today","only-me","find-help"],"twohomes:yes":["custody","change-a-day","expenses","messages","photos","only-me"],"separated:no":["find-help","today","only-me","look","add-in-words"],"separated:expecting":["find-help","add-in-words","today","only-me","look"],"widowed:no":["find-help","today","look","add-in-words","only-me"],"widowed:expecting":["find-help","add-in-words","today","only-me","look"],"widowed:yes":["add-in-words","photos","find-help","today","only-me"],"single:yes":["add-in-words","photos","find-help","today","only-me"],"single:expecting":["add-in-words","find-help","today","only-me","look"]}, fam = '';
+  try { fam = localStorage.getItem('shaadios.family') || ''; } catch (e) {}
+  if (FIRST[fam]) {
+    var grid = page.querySelector('.tgrid'), list = page.querySelector('.tut-list');
+    FIRST[fam].slice().reverse().forEach(function (slug) {
+      cards.forEach(function (c) { if (c.getAttribute('href') === '#' + slug) grid.insertBefore(c, grid.firstChild); });
+      arts.forEach(function (a) { if (a.id === slug) list.insertBefore(a, list.firstChild); });
+    });
+    cards = [].slice.call(page.querySelectorAll('.tc'));
+    arts = [].slice.call(page.querySelectorAll('.tut'));
+  }
   addEventListener('hashchange', function () { open(location.hash.slice(1), true); });
   open(location.hash.slice(1), !!location.hash, true);
 })();

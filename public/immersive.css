@@ -496,7 +496,9 @@ html.no3d,html.no3d body{background:var(--cream)}
 .ph-bar::before{content:"";position:absolute;left:50%;top:24%;width:29%;height:58%;border-radius:20px;background:#211A16;transform:translateX(-50%)}
 .ph-bar i{width:3.4em;height:1em;opacity:.85;background:currentColor;-webkit-mask:var(--sb) center/contain no-repeat;mask:var(--sb) center/contain no-repeat;
   --sb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 10'%3E%3Crect x='0' y='6' width='2' height='4' rx='.6'/%3E%3Crect x='3' y='4' width='2' height='6' rx='.6'/%3E%3Crect x='6' y='2' width='2' height='8' rx='.6'/%3E%3Cpath d='M15 9.6 11.6 6a4.9 4.9 0 0 1 6.8 0zM10.2 4.6a6.9 6.9 0 0 1 9.6 0l-.9 1a5.6 5.6 0 0 0-7.8 0z'/%3E%3Crect x='22.5' y='1.5' width='10' height='7' rx='2' fill='none' stroke='%23000' stroke-width='1'/%3E%3Crect x='24' y='3' width='6.5' height='4' rx='1'/%3E%3C/svg%3E")}
-.ph-scr > img{position:absolute;left:0;bottom:0;width:100%;height:94.6%;object-fit:cover;object-position:top}
+.ph-scr > img,.ph-scr > .ph-app{position:absolute;left:0;bottom:0;width:100%;height:94.6%;object-fit:cover;object-position:top}
+/* .ph-app: the app's Today screen drawn live (appphone.js, from home.js), in that moment's family's colour */
+.ph-scr:has(> .ph-app){transition:background-color .6s}
 /* The story's photo rule (.scene img: absolute, inset 0, zoomed 1.08) must not reach the phone: it put the
    screen under the status bar, zoomed it (the spots missed) and laid the notification icon over its text. */
 .scene .ph img{transform:none;will-change:auto}
@@ -545,58 +547,6 @@ html.no3d,html.no3d body{background:var(--cream)}
 }
 @media (prefers-reduced-motion:reduce){.scene.solved .ph-spot{animation:none}.note,.ph-spot{transition:none}}
 
-/* ---- 18 Dec 2026 (3): Where are you right now? The five chapters as one overlapping deck of photo cards.
-   A tab, a card behind, the arrows or a swipe brings a chapter to the front; the deck turns on its own
-   until someone picks one (never with Reduce Motion). home.js sets --d (place) and --ad (distance). ---- */
-.chx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"head stage" "tabs stage" "panel stage";grid-template-rows:auto auto 1fr;
-  column-gap:clamp(28px,5vw,72px);align-items:start}
-.chx-head{grid-area:head}
-.chx-head .lead{max-width:520px}
-.chx-tabs{grid-area:tabs;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chx-tabs button{font:600 .95rem/1.2 'DM Sans',system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(47,38,34,.16);background:var(--card);color:var(--dark);
-  cursor:pointer;transition:background .25s,border-color .25s,color .25s}
-.chx-tabs button:hover{border-color:var(--dark)}
-.chx-tabs button[aria-selected="true"]{background:var(--dark);border-color:var(--dark);color:var(--cream)}
-.chx-tabs button:focus-visible,.deck-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.chx-panels{grid-area:panel;margin-top:22px}
-.chx-panel{background:var(--card);border-radius:24px;padding:24px 26px;box-shadow:0 24px 60px -40px rgba(47,38,34,.45)}
-.chx-panel[hidden]{display:none}
-.chx-panel.in{animation:chx-in .5s ease}
-@keyframes chx-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.chx-panel h3{margin:0 0 12px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(1.6rem,2.4vw,2rem);line-height:1.1;color:var(--dark)}
-.chx-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.chx-panel li{position:relative;padding-left:20px;line-height:1.45;color:var(--dark)}
-.chx-panel li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
-.chx-go{display:inline-block;margin-top:16px;color:var(--accent);font-weight:700;text-decoration:none}
-.chx-go:hover{text-decoration:underline}
-.chx-stage{grid-area:stage;align-self:center}
-.deck{position:relative;height:clamp(400px,40vw,500px);touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.deck .card{position:absolute;left:50%;top:50%;width:clamp(200px,20vw,270px);aspect-ratio:640/856;margin:0;border-radius:24px;overflow:hidden;background:var(--tint);cursor:pointer;
-  box-shadow:0 0 0 5px #FFFBF6,0 36px 60px -30px rgba(47,38,34,.6);
-  transform:translate(-50%,-50%) translateX(calc(var(--d,0) * 34%)) translateY(calc(var(--ad,0) * 4%)) rotate(calc(var(--d,0) * 7deg)) scale(calc(1 - var(--ad,0) * .1));
-  transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .75s}
-.deck .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.deck .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,16,12,0) 55%,rgba(24,16,12,.7) 100%)}
-.deck .card figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;color:#fff;font-weight:700;font-size:1rem;text-shadow:0 1px 8px rgba(0,0,0,.35);transition:opacity .4s}
-.deck .card:not(.on){filter:saturate(.8) brightness(.95)}
-.deck .card:not(.on) figcaption{opacity:0}  /* cards behind are half covered: only the front one is labelled */
-.deck .card.on{cursor:default}
-.deck-nav{display:flex;justify-content:center;gap:12px;margin-top:6px}
-.deck-nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(47,38,34,.16);background:var(--card);color:var(--dark);font:500 1.6rem/1 'DM Sans',system-ui,sans-serif;
-  padding:0 0 3px;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .2s}
-.deck-nav button:hover{border-color:var(--dark);transform:translateY(-1px)}
-@media(max-width:860px){
-  .chx{grid-template-columns:1fr;grid-template-areas:"head" "tabs" "stage" "panel";grid-template-rows:none}
-  .chx-tabs{gap:6px}
-  .chx-tabs button{padding:9px 13px;font-size:.9rem}
-  .chx-stage{margin-top:18px}
-  .deck{height:min(84vw,390px)}
-  .deck .card{width:min(46vw,220px)}
-  .deck .card figcaption{font-size:.9rem;left:12px;bottom:10px}
-  .chx-panels{margin-top:14px}
-}
-@media (prefers-reduced-motion:reduce){.deck .card{transition:none}.chx-panel.in{animation:none}}
-
 /* Tutorials on the home page: four how-tos, each a phone screen you can open on /tutorials */
 .learn-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
 .learn-head h2{margin-bottom:0}
@@ -605,6 +555,7 @@ html.no3d,html.no3d body{background:var(--cream)}
 .lc{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--dark);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px 16px 18px;
   transition:transform .25s,box-shadow .25s}
 .lc:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(47,38,34,.45)}
+.lc[hidden]{display:none} /* four at a time; home.js swaps in the family's own */
 .lc-ph{display:block;height:250px;margin:0 0 12px;border-radius:18px;overflow:hidden;
   background:radial-gradient(60% 60% at 20% 10%,rgba(242,186,190,.45),transparent 70%),radial-gradient(60% 60% at 90% 90%,rgba(178,214,186,.45),transparent 70%),#F7F1EA}
 .lc-ph img{display:block;width:62%;height:auto;margin:18px auto 0;border-radius:18px 18px 0 0;border:5px solid #211A16;border-bottom:0;box-shadow:0 16px 30px -18px rgba(47,38,34,.6);transition:transform .5s ease}

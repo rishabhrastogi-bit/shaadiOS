@@ -132,59 +132,6 @@ if (ci) {
   })));
 }
 
-// ---------- where are you right now: five chapters as one overlapping deck of photo cards. A tab, a card
-// behind, the arrows, the arrow keys or a swipe brings a chapter to the front. While it's on screen the
-// deck turns by itself every few seconds, until someone picks a chapter (never with Reduce Motion).
-const chx = document.querySelector('.chx');
-if (chx) {
-  const tabs = [...chx.querySelectorAll('[role=tab]')], panels = [...chx.querySelectorAll('[role=tabpanel]')];
-  const cards = [...chx.querySelectorAll('.deck .card')], deck = chx.querySelector('.deck'), n = cards.length;
-  let cur = 0, auto = !reduce, timer = null, seen = false;
-  const place = () => cards.forEach((c, i) => {
-    let d = i - cur;
-    if (d > n / 2) d -= n; else if (d < -n / 2) d += n;   // the nearest way round, so the deck stays balanced
-    c.style.setProperty('--d', d); c.style.setProperty('--ad', Math.abs(d));
-    c.style.zIndex = String(10 - Math.abs(d));
-    c.classList.toggle('on', d === 0);
-  });
-  const show = (k, focus) => {
-    cur = (k + n) % n;
-    tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === cur)); t.tabIndex = i === cur ? 0 : -1; });
-    panels.forEach((p, i) => { p.hidden = i !== cur; p.classList.toggle('in', i === cur && !reduce); });
-    place();
-    if (focus) tabs[cur].focus();
-  };
-  const stop = () => { auto = false; clearInterval(timer); };
-  const run = () => { clearInterval(timer); if (auto && seen) timer = setInterval(() => show(cur + 1), 4200); };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => { stop(); show(i); });
-    t.addEventListener('keydown', (e) => {
-      const k = { ArrowRight: cur + 1, ArrowDown: cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, Home: 0, End: n - 1 }[e.key];
-      if (k === undefined) return;
-      e.preventDefault(); stop(); show(k, true);
-    });
-  });
-  // swipe left or right on the deck (vertical scrolling still works: touch-action pan-y)
-  let sx = null, sy = 0, swiped = false;
-  cards.forEach((c, i) => c.addEventListener('click', () => { if (!swiped && i !== cur) { stop(); show(i); } }));
-  chx.querySelector('.dk-prev').addEventListener('click', () => { stop(); show(cur - 1); });
-  chx.querySelector('.dk-next').addEventListener('click', () => { stop(); show(cur + 1); });
-  deck.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; });
-  deck.addEventListener('pointerup', (e) => {
-    if (sx === null) return;
-    const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-      stop(); show(cur + (dx < 0 ? 1 : -1));
-      swiped = true; setTimeout(() => { swiped = false; }, 0);   // the click that ends a swipe isn't a pick
-    }
-  });
-  deck.addEventListener('pointercancel', () => { sx = null; });
-  chx.addEventListener('mouseenter', () => clearInterval(timer));
-  chx.addEventListener('mouseleave', run);
-  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { seen = es[0].isIntersecting; run(); }, { threshold: 0.45 }).observe(chx);
-  show(0);
-}
-
 // ---------- the time now in the five countries (day or night)
 const clocks = [...document.querySelectorAll('.clocks li[data-tz]')];
 const tick = () => clocks.forEach((li) => {
@@ -199,6 +146,65 @@ const tick = () => clocks.forEach((li) => {
   } catch (e) { /* very old browsers: the city names stay */ }
 });
 if (clocks.length) { tick(); setInterval(tick, 30000); }
+
+// ---------- three of the story's moments show the app's Today screen, drawn from the app's own code for that
+// moment's family and in its colour (appphone.js): the day the moment happens (day: 0 Sunday … 6 Saturday, this
+// week), the hour for the greeting, and that day's plans. The butterfly's spot (.ph-spot data-k) is moved onto
+// the part of the screen that sorts it: a row, a round button or a tab.
+const MOMENT_DAYS = {
+  'school-run': { family: 'married', kids: 'yes', day: 4, hour: 7, school: null,
+    items: [['p', '#E0913A', 'Yoga', '6:30 pm', 1], ['s', '#4A7FD6', 'School drop-off', 'Rohan & Aarav · 7:50 am', 1], ['s', '#D9547E', 'Swimming', 'Rohan & Diya · 4:00 pm', 0]] },
+  circular: { family: 'single', kids: 'yes', day: 2, hour: 16, school: null,
+    items: [['s', '#D9547E', 'Swimming', 'Anvi · 4:00 pm', 1], ['s', '#4A7FD6', 'Football', 'Vihaan · 5:30 pm', 1]] },
+  fresh: { family: 'separated', kids: 'no', hour: 9 },
+};
+if (window.AppPhone) document.querySelectorAll('.ph-app[data-moment]').forEach((el) => {
+  const m = MOMENT_DAYS[el.dataset.moment], f = m && AppPhone.families.find((x) => x.id === m.family);
+  if (!f) return;
+  const x = { hour: m.hour };
+  ['school', 'items'].forEach((k) => { if (k in m) x[k] = m[k]; });
+  if (m.day != null) { const d = new Date(); d.setDate(d.getDate() + m.day - d.getDay()); x.date = d; }
+  const phone = new AppPhone.Phone(el, { bare: true }), scr = el.parentNode, spot = scr.querySelector('.ph-spot[data-k]');
+  phone.show(f, m.kids, x);
+  scr.style.backgroundColor = AppPhone.wash[f.st];
+  if (!spot) return;
+  const place = () => {
+    const t = phone.find(spot.dataset.k), box = t && (t.querySelector('.aph-ic, .ti') || t);
+    const s = scr.getBoundingClientRect(), r = box && box.getBoundingClientRect();
+    if (!r || !s.height) return;   // not laid out (a phone without the 3D story): nothing to place
+    const y0 = s.top + s.height * 0.054, h = s.height * 0.946;   // --y counts from under the status bar
+    spot.style.setProperty('--x', ((r.left + r.width / 2 - s.left) / s.width * 100).toFixed(1) + '%');
+    spot.style.setProperty('--y', ((r.top + r.height / 2 - y0) / h * 100).toFixed(1) + '%');
+    if (spot.classList.contains('wide')) spot.style.setProperty('--h', ((r.height + 8) / s.height * 100).toFixed(1) + '%');
+  };
+  place();
+  if (document.fonts) document.fonts.ready.then(place);
+  addEventListener('load', place);
+});
+
+// ---------- the Tutorials row follows the family someone taps on the switch above (remembered in this browser
+// only): that family's how-tos first (site-tools/tutorials.py FIRST), never two cards with the same picture.
+const learn = document.querySelector('.learn[data-first]');
+if (learn) {
+  const FIRST = JSON.parse(learn.dataset.first), all = [...learn.querySelectorAll('.lc')];
+  const fit = (key) => {
+    const want = FIRST[key];
+    if (!want) return;
+    const order = [...want, ...all.map((c) => c.dataset.slug).filter((s) => !want.includes(s))], pics = new Set(), shown = [];
+    order.forEach((slug) => {
+      const c = all.find((x) => x.dataset.slug === slug);
+      if (c && shown.length < 4 && !pics.has(c.dataset.img)) { pics.add(c.dataset.img); shown.push(c); }
+    });
+    all.forEach((c) => { c.hidden = !shown.includes(c); });
+    [...shown, ...all.filter((c) => !shown.includes(c))].forEach((c) => learn.appendChild(c));
+    // on phones the row scrolls sideways and snaps: start it at the first card, not where the old first one moved to
+    learn.scrollLeft = 0;
+  };
+  let saved = '';
+  try { saved = localStorage.getItem('shaadios.family') || ''; } catch (e) { /* private mode: the usual four */ }
+  fit(saved);
+  document.addEventListener('famx:change', (e) => { if (e.detail.user) fit(`${e.detail.family}:${e.detail.kids}`); });
+}
 
 // ---------- content fades up as it scrolls in
 if ('IntersectionObserver' in window && !reduce) {

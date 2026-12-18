@@ -1,0 +1,174 @@
+/* The app's Today screen on the website, and the switch that shows it for every kind of family.
+   Copied to /appphone.css by site-tools/appphone.py; drawn by /appphone.js.
+   Sizes are the app's own points (mobile/src/components/calm.tsx, tab-bar.tsx, (tabs)/index.tsx and
+   _layout.tsx), on a 390 x 844 screen that is zoomed to fit the frame. */
+
+/* ---------- the phone ---------- */
+.aph,.aph-bare{--ink:#33241E;--soft:#6B5546;--muted:#7E6858;--lab:#7A6556;--acc:#C44A34;--line:#E6D2BC}
+.aph{display:block;box-sizing:border-box;width:min(300px,72vw);padding:9px;border-radius:47px;background:#211A16;
+  box-shadow:0 40px 70px -34px rgba(60,35,25,.5),inset 0 0 0 2px #3A2F29}
+.aph-fit{position:relative;width:100%;aspect-ratio:390/844;border-radius:38px;overflow:hidden;isolation:isolate;background:#FAF0E4}
+.aph-scr{position:relative;width:390px;height:844px;transform-origin:0 0;background:#FAF0E4;transition:background-color .6s ease;
+  font-family:'DM Sans',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.3;color:var(--ink);text-align:left;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:none;text-size-adjust:none;cursor:default;user-select:none;-webkit-user-select:none}
+.aph-scr *{box-sizing:border-box;margin:0;padding:0;max-width:none;font:inherit;color:inherit;letter-spacing:normal;text-decoration:none}
+/* pages style their own pictures (the home page story scales every img in a scene): not these */
+.aph-scr img{display:block;position:static;inset:auto;width:auto;height:auto;border:0;transform:none;will-change:auto;object-fit:contain;filter:none}
+.aph-scr i,.aph-scr em{font-style:normal}
+/* bare: just the screen under the status bar, filling a phone the page draws (the home page story) */
+.aph-bare .aph-fit{position:absolute;inset:0;width:auto;height:auto;aspect-ratio:auto;border-radius:0;overflow:hidden}
+.aph-bare .aph-in{top:0}
+
+/* status bar: the visitor's own time, the island, signal, wifi, battery */
+.aph-sb{position:absolute;inset:0 0 auto;height:50px;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0 46px;pointer-events:none}
+.aph-sb b{font-weight:600;font-size:16px}
+.aph-sb::before{content:"";position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;border-radius:20px;background:#0E0B0A}
+.aph-sb i{width:70px;height:14px;background:currentColor;
+  -webkit-mask:var(--sb) right center/contain no-repeat;mask:var(--sb) right center/contain no-repeat;
+  --sb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 10'%3E%3Crect x='0' y='6' width='2' height='4' rx='.6'/%3E%3Crect x='3' y='4' width='2' height='6' rx='.6'/%3E%3Crect x='6' y='2' width='2' height='8' rx='.6'/%3E%3Cpath d='M15 9.6 11.6 6a4.9 4.9 0 0 1 6.8 0zM10.2 4.6a6.9 6.9 0 0 1 9.6 0l-.9 1a5.6 5.6 0 0 0-7.8 0z'/%3E%3Crect x='22.5' y='1.5' width='10' height='7' rx='2' fill='none' stroke='%23000' stroke-width='1'/%3E%3Crect x='24' y='3' width='6.5' height='4' rx='1'/%3E%3C/svg%3E")}
+
+/* the screen scrolls under the bars (with a mouse; on touch it stays still so the page scrolls) */
+.aph-in{position:absolute;top:50px;left:0;right:0;bottom:96px;overflow:hidden;scrollbar-width:none}
+.aph-in::-webkit-scrollbar{display:none}
+@media (hover:hover) and (pointer:fine){.aph-in{overflow-y:auto;overscroll-behavior:contain}}
+.aph-body{padding:0 20px 40px;transition:opacity .18s ease}
+.aph-scr.swap .aph-body,.aph-scr.swap .aph-tabs>div{opacity:0}
+.aph-tabs>div{transition:opacity .18s ease}
+
+/* header: initial, logo, search and calendar */
+.aph-hd{display:grid;grid-template-columns:80px 1fr 80px;align-items:center;height:44px;margin-top:8px}
+.aph-av{width:40px;height:40px;border-radius:50%;background:#D98A8F;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.aph-scr .aph-logo{width:135px;height:32px;justify-self:center}
+.aph-hd-r{display:flex;justify-content:flex-end}
+.aph-ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none}
+.aph-ic::before{content:"";width:var(--sz,30px);height:var(--sz,30px);background:currentColor;
+  -webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+
+/* the week */
+.aph-wn{display:flex;align-items:center;justify-content:space-between;margin-top:14px;color:var(--soft)}
+.aph-wn span{width:32px;font-size:24px;line-height:24px;text-align:center}
+.aph-wn b{font-weight:600;font-size:13px}
+.aph-wk{display:flex;justify-content:space-between;margin-top:6px;min-height:70px}
+.aph-d{display:flex;flex-direction:column;align-items:center;gap:4px;width:44px}
+.aph-d em{height:14px;font-weight:600;font-size:11px;line-height:14px;color:var(--lab)}
+.aph-d.t em{font-weight:700;font-size:10px;color:var(--ink)}
+.aph-d b{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;font-weight:700;font-size:17px}
+.aph-d.t b{background:#fff;border:2px solid var(--acc);color:var(--acc)}
+.aph-d>i{width:5px;height:5px;border-radius:50%;background:#7AA368}
+.aph-d>i.off{visibility:hidden}
+
+/* the big line and today's things */
+.aph-hero{padding:12px 0 14px;text-align:center}
+.aph-k{font-weight:600;font-size:15px;color:var(--muted)}
+.aph-h{margin-top:6px;font-weight:700;font-size:28px;line-height:34px}
+.aph-s{margin-top:6px;font-size:13px;color:var(--muted)}
+.aph-glance{margin-top:14px;padding:4px 16px;border-radius:18px;background:#fff;text-align:left}
+.aph-gt{padding-top:12px;font-weight:600;font-size:13px;color:#7A57B8}
+.aph-gt.s{color:#23845F}
+.aph-r{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:.5px solid var(--line)}
+.aph-gt+.aph-r,.aph-glance>.aph-r:first-child,.aph-card>.aph-r:first-child{border-top:0}
+.aph-r>i{flex:none;width:4px;height:32px;border-radius:2px}
+.aph-r>span{flex:1;min-width:0}
+.aph-r b{display:block;font-size:15px;line-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aph-r small{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aph-r>em{font-size:20px;line-height:1;color:var(--muted)}
+.aph-card .aph-r b.v{font-weight:600;font-size:17px;line-height:1.3}
+
+/* section labels, quick buttons */
+.aph-lbl{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 8px}
+.aph-lbl span,.aph-lbl a{font-weight:600;font-size:14px;color:var(--lab)}
+.aph-lbl a{color:var(--acc)}
+.aph-chips{display:flex;gap:8px;margin-right:-20px;overflow:hidden}
+.aph-chips>span{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1.5px solid #F1CFC6;border-radius:999px;background:#fff;font-weight:600;font-size:13px;white-space:nowrap}
+.aph-chips i{font-size:15px;line-height:1}
+
+/* Add, Scan, Message or Ask */
+.aph-acts{display:flex;justify-content:space-around;padding:18px 0 2px}
+.aph-acts>span{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:72px}
+.aph-acts .aph-ic{width:56px;height:56px;border-radius:50%;background:#fff;--sz:26px}
+.aph-acts .pri .aph-ic{background:var(--acc);color:#fff}
+.aph-acts b{font-weight:600;font-size:13px}
+
+/* Insights · Today */
+.aph-st{display:flex;gap:10px;margin-right:-20px;overflow:hidden}
+.aph-st>span{flex:none;display:flex;flex-direction:column;width:132px;height:150px;border:2px solid #F2C9D0;border-radius:18px;overflow:hidden}
+.aph-art{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:76px;overflow:hidden}
+.aph-scr .aph-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aph-art i{position:relative;font-size:34px;line-height:1;text-shadow:0 2px 8px rgba(51,36,30,.18)}
+.aph-st small{display:block;padding:8px 10px 0;font-weight:600;font-size:11px;color:var(--lab);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aph-st b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding:3px 10px 0;font-weight:600;font-size:13px;line-height:17px}
+
+/* the check card and the month */
+.aph-chk{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:#FFF4E6}
+.aph-chk>div{display:flex;gap:12px;align-items:flex-start}
+.aph-chk>div>i{font-size:30px;line-height:1.15}
+.aph-chk b{display:block;font-weight:600;font-size:15px}
+.aph-chk small{display:block;margin-top:2px;font-size:13px;line-height:18px;color:var(--muted)}
+.aph-chk a{display:block;padding:12px;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;font-size:15px;text-align:center}
+.aph-card{padding:0 16px;border-radius:18px;background:#fff}
+
+/* tab bar: Today · Parenting · Whispers (raised) · Support · Inbox */
+.aph-tabs{position:absolute;left:0;right:0;bottom:0;z-index:2;height:96px;background:#fff;border-top:.5px solid var(--line)}
+.aph-tabs::after{content:"";position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#1B1512}
+.aph-tabs>div{display:flex;padding-top:8px}
+.aph-tabs>div>span{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0}
+.aph-tabs .ti{display:flex;align-items:flex-end;justify-content:center;width:100%;height:30px}
+.aph-tabs .emo{font-size:21px;line-height:1.2}
+.aph-scr .aph-tabs .fam{width:24px;height:24px}
+.aph-scr .aph-tabs .sup{width:28px;height:28px}
+.aph-tabs b{font-weight:600;font-size:13px;line-height:17px;white-space:nowrap}
+.aph-tabs .on b{font-weight:700;color:var(--acc)}
+.aph-tabs .on::before{content:"";position:absolute;top:-8px;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:2px;background:var(--acc)}
+.aph-mask{position:relative;flex:none;width:62px;height:62px;margin-bottom:-2px;border:2.5px solid #E27886;border-radius:50%;background:#FFF1F3;box-shadow:0 3px 8px rgba(226,120,134,.25);animation:aph-float 3.2s ease-in-out infinite}
+.aph-scr .aph-mask img{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px}
+@keyframes aph-float{50%{transform:translateY(-2px)}}
+.aph-sos{position:absolute;right:16px;bottom:100px;z-index:2;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#C4341A;color:#fff;font-weight:700;font-size:11px;letter-spacing:.4px;box-shadow:0 4px 8px rgba(196,52,26,.3)}
+
+/* ---------- the switch: every kind of family ---------- */
+.block.tint.famx{background:var(--wash,#FCEEF1);transition:background-color .6s ease}
+.famx-head{max-width:960px;margin:0 auto;text-align:center}
+.famx-head h2{text-wrap:balance}
+.famx-head .lead{max-width:640px;margin-left:auto;margin-right:auto}
+.famx-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:1000px;margin:28px auto 0}
+.famx .aph{width:min(316px,72vw)}
+.famx-tabs button{display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border:1.5px solid rgba(47,38,34,.12);border-radius:999px;background:rgba(255,255,255,.55);
+  font:700 .95rem/1.1 'DM Sans',system-ui,sans-serif;color:#2F2622;cursor:pointer;white-space:nowrap;transition:background-color .2s,border-color .2s,box-shadow .2s}
+.famx-tabs button::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--dot)}
+.famx-tabs button:hover{background:rgba(255,255,255,.85)}
+.famx-tabs button.on{background:#fff;border-color:var(--dot);box-shadow:0 8px 18px -10px rgba(60,35,25,.4)}
+.famx button:focus-visible,.famx-go:focus-visible{outline:3px solid #D9583F;outline-offset:2px}
+.famx-grid{display:grid;grid-template-columns:auto minmax(0,440px);grid-template-rows:1fr auto auto 1fr;grid-template-areas:"phone ." "phone kids" "phone panel" "phone .";
+  justify-content:center;column-gap:clamp(32px,6vw,84px);margin-top:40px}
+/* only inside the home page's grid: elsewhere (the /features hero) a named area that isn't there adds stray tracks */
+.famx-grid>.famx-phone{grid-area:phone}.famx-grid>.famx-kids{grid-area:kids}.famx-grid>.famx-panel{grid-area:panel}
+.famx-kids{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.famx-kids>span:first-child{font-weight:700;font-size:.92rem;color:#6E5F57}
+.famx-kids .seg{display:inline-flex;padding:4px;border:1px solid rgba(47,38,34,.1);border-radius:999px;background:rgba(255,255,255,.55)}
+.famx-kids .seg button{padding:9px 14px;border:0;border-radius:999px;background:none;font:700 .88rem/1 'DM Sans',system-ui,sans-serif;color:#6E5F57;cursor:pointer}
+.famx-kids .seg button[aria-checked="true"]{background:#fff;color:#2F2622;box-shadow:0 2px 6px rgba(60,35,25,.14)}
+.famx-kids .seg button:disabled{opacity:.35;cursor:default}
+.famx-panel{margin-top:18px;padding:26px 26px 24px;border:1px solid rgba(255,255,255,.9);border-radius:24px;background:rgba(255,255,255,.72)}
+.famx-panel h3{margin:0 0 14px;font-size:1.45rem;line-height:1.2}
+.famx-panel ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.famx-panel li{position:relative;padding-left:22px;color:#6E5F57;line-height:1.45}
+.famx-panel li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--dot,#D9583F)}
+.famx-go{display:inline-block;margin-top:18px;font-weight:700;color:#D9583F;text-decoration:none}
+.famx-go:hover{text-decoration:underline}
+@media (max-width:860px){
+  .famx-grid{grid-template-columns:minmax(0,520px);grid-template-rows:none;grid-template-areas:"kids" "phone" "panel";justify-items:center;margin-top:22px}
+  .famx-grid>.famx-kids{justify-content:center}
+  .famx-grid>.famx-phone{margin-top:24px}
+  .famx-panel{width:100%;margin-top:28px}
+}
+@media (max-width:600px){
+  .famx-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:22px calc(-1 * clamp(16px,6vw,96px)) 0;padding:4px clamp(16px,6vw,96px) 10px;
+    scroll-snap-type:x proximity;scroll-padding-inline:clamp(16px,6vw,96px);scrollbar-width:none}
+  .famx-tabs::-webkit-scrollbar{display:none}
+  .famx-tabs button{scroll-snap-align:start}
+  .aph,.famx .aph{width:min(272px,74vw)}
+  .famx-panel{padding:22px 20px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .aph-scr,.aph-body,.aph-tabs>div,.block.tint.famx{transition:none}
+  .aph-mask{animation:none}
+}
