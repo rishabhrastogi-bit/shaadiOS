@@ -26,12 +26,12 @@
 
   // ---- the families on the switch: the app's situations (components/situation-picker.tsx) and the children
   // answers each allows. New chapter is the app's "Separated / Divorced" (the gentler name its reads use), and
-  // with children it is Two homes; a single parent always has children or a baby on the way.
+  // with children it is Co-parenting; a single parent always has children or a baby on the way.
   // dot: a deeper tone of the wash, so the tab shows its colour.
   var FAMILIES = [
     { id: 'married', label: 'Married', st: 'married', kids: ['no', 'expecting', 'yes'], dot: '#E39BAA' },
     { id: 'together', label: 'In a relationship', st: 'soon', kids: ['no', 'expecting', 'yes'], dot: '#86BC92' },
-    { id: 'twohomes', label: 'Two homes', st: 'divorcedParent', kids: ['yes'], dot: '#AE95D9' },
+    { id: 'twohomes', label: 'Co-parenting', st: 'divorcedParent', kids: ['yes'], dot: '#AE95D9' },
     { id: 'separated', label: 'New chapter', st: 'divorced', kids: ['no', 'expecting'], dot: '#8AAED8' },
     { id: 'widowed', label: 'Widowed', st: 'widowed', kids: ['no', 'expecting', 'yes'], dot: '#A3AAC2' },
     { id: 'single', label: 'Single parent', st: 'single', kids: ['yes', 'expecting'], dot: '#EDAA78' }
@@ -51,7 +51,7 @@
     'antenatal-checkups': ['Regular check-ups are one of the best gifts for you and your baby', 2],
     'family-is-family': ['A loving home is what makes a family', 2],
     'agree-out-loud': ['Say the big things out loud', 2],
-    'two-homes-basics': ['Two homes, one set of basics', 2],
+    'two-homes-basics': ['Co-parenting: one set of basics', 2],
     'love-both': ['Let your child love you both, freely', 2],
     'rebuild-basics': ['Start with sleep, food and a walk', 2],
     'before-dating-again': ['There’s no deadline for being ready again', 2],
@@ -104,7 +104,7 @@
       expecting: GETTING_READY,
       yes: { h: 'One plan for the kids, and for you two', li: [KIDS_TAB, 'A weekly check-in for the two of you', 'Each plan Only me until you choose to share it'], go: ['only-me', 'See how sharing works'] } },
     twohomes: {
-      yes: { h: 'Raising the kids, in two homes', li: ['One calendar: who has the kids, handovers and change requests', 'Shared expenses, settled by UPI', 'Messages that can’t be edited or deleted, with Help me write'], go: ['custody', 'See how to set up the schedule'] } },
+      yes: { h: 'Raising the kids as co-parents', li: ['One calendar: who has the kids, handovers and change requests', 'Shared expenses, settled by UPI', 'Messages that can’t be edited or deleted, with Help me write'], go: ['custody', 'See how to set up the schedule'] } },
     separated: {
       no: { h: 'Gentle support for your next chapter', li: ['How are you, really? Talk it through with Alter Ego, privately', 'Documents kept in a private vault', SUPPORT], go: ['find-help', 'See how to find help'] },
       expecting: { h: 'Gentle support, and help getting ready', li: ['Reads for the months ahead, at your own pace', 'Alter Ego to talk things through, privately', SUPPORT], go: ['find-help', 'See how to find help'] } },
@@ -289,7 +289,7 @@
         var key = b.getAttribute('data-k'), on = key === k;
         b.setAttribute('aria-checked', on);
         b.tabIndex = on ? 0 : -1;
-        // Separated with children is Two homes (and back), as in the app; a single parent always has children or a baby on the way
+        // Separated with children is Co-parenting (and back), as in the app; a single parent always has children or a baby on the way
         b.disabled = !(f.kids.indexOf(key) >= 0 || f.id === 'separated' && key === 'yes' || f.id === 'twohomes');
       });
       phone.show(f, k);
