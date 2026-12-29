@@ -3,5 +3,6 @@ Allow: /
 Disallow: /preview/
 Disallow: /session/
 Disallow: /partner-onboarding
+Disallow: /reminders
 Disallow: /record/
 Sitemap: https://shaadios.app/sitemap.xml
