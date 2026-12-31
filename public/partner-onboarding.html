@@ -71,6 +71,10 @@
 <label>Registration <span class="hint">(RCI, medical council or Bar Council number, if any)</span><input type="text" name="registration" maxlength="300"></label>
 <label>Years of practice <input type="number" name="experience_years" required min="0" max="70"></label>
 </div>
+<div><span class="hint">Are you also a practising advocate?</span><div class="opts">
+<label class="check"><input type="radio" name="advocate" value="yes"> <span>Yes</span></label>
+<label class="check"><input type="radio" name="advocate" value="no" id="advocate_no"> <span>No</span></label>
+</div></div>
 <label>How you work <span class="hint">(optional) Methods, e.g. Gottman, EFT, CBT</span><input type="text" name="approaches" maxlength="500"></label>
 <label>Languages you hold sessions in <input type="text" name="languages" required maxlength="200" placeholder="e.g. English, Hindi"></label>
 <div><span class="hint">Who you see</span><div class="opts">
@@ -87,17 +91,16 @@
 </fieldset>
 
 <fieldset><legend>3. Your rates</legend>
-<p class="hint">Your own fees, before GST. ShaadiOS collects them from the client and pays you, as set out in the terms below.</p>
+<p class="hint">Your final prices, with any tax included. This is what the client pays; nothing is added.</p>
 <div class="row">
 <label>Session length <select name="session_minutes" required><option value="45">45 minutes</option><option value="50" selected>50 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select></label>
-<label>Fee per session (&#8377;) <input type="number" name="rate_session" required min="100" max="50000" step="1"></label>
+<label>Price per session (&#8377;) <input type="number" name="rate_session" required min="100" max="50000" step="1"></label>
 </div>
 <div class="row">
 <label>Couples session (&#8377;) <span class="hint">(if different)</span><input type="number" name="rate_couples" min="100" max="50000" step="1"></label>
 <label>Hourly rate (&#8377;) <span class="hint">(optional, for longer sessions)</span><input type="number" name="rate_hour" min="100" max="50000" step="1"></label>
 </div>
-<label>First session (&#8377;) <span class="hint">(optional, leave empty if the same; 0 if free)</span><input type="number" name="rate_first" min="0" max="50000" step="1"></label>
-<label class="check"><input type="checkbox" name="gst_registered"> <span>I charge GST on my fees</span></label>
+<label class="check"><input type="checkbox" name="gst_registered"> <span>I&rsquo;m registered for GST (my prices include it)</span></label>
 <p class="sum" id="ob-sum"></p>
 </fieldset>
 
@@ -114,7 +117,6 @@
 <p class="hint">What you commit to for every ShaadiOS booking request.</p>
 <label>I confirm or decline a request within <select name="confirm_within_hours" required><option value="4">4 hours</option><option value="12">12 hours</option><option value="24" selected>24 hours</option><option value="48">48 hours</option></select></label>
 <label>I offer a first session within <select name="first_session_within_days" required><option value="2">2 days</option><option value="3">3 days</option><option value="5">5 days</option><option value="7" selected>7 days</option><option value="10">10 days</option><option value="14">14 days</option></select></label>
-<label>Clients can cancel free up to <select name="cancel_notice_hours" required><option value="12">12 hours before</option><option value="24" selected>24 hours before</option><option value="48">48 hours before</option></select></label>
 </fieldset>
 
 <fieldset><legend>6. Payouts</legend>
@@ -129,16 +131,16 @@
 
 <fieldset><legend>7. Terms</legend>
 <ol class="terms">
-<li><strong>Payment.</strong> Clients book sessions in the app for free, and there is no booking fee. Until in-app payments start, clients pay you directly, at the price you set. When payments start in the app, ShaadiOS will collect your session fee from the client and tell you first.</li>
-<li><strong>Commission.</strong> ShaadiOS keeps <strong>25%</strong> of your fee for a new client&rsquo;s first session with you (before GST). It comes out of your fee, never on top of what the client pays. Later sessions with that client are yours in full.</li>
-<li><strong>Payouts.</strong> Once payments are in the app: monthly, by the 10th, for sessions held the month before, into the account above: your fees minus the commission and any refunds, and any tax deducted as the law requires.</li>
-<li><strong>GST.</strong> If you charge GST, it&rsquo;s added to your fee and shown to the client.</li>
+<li><strong>Payment.</strong> Clients book sessions in the app for free, and there is no booking fee. Until in-app payments start, clients pay you directly, at the final price you set. When payments start in the app, ShaadiOS will collect the final price you set from the client, and we&rsquo;ll tell you first.</li>
+<li><strong>Commission.</strong> ShaadiOS keeps <strong>25%</strong> of your final price for every session booked through the app, and you receive 75%. It comes out of your price, never on top of what the client pays. This starts when in-app payments start.</li>
+<li><strong>Payouts.</strong> Once payments are in the app: monthly, by the 10th, for sessions held the month before, into the account above: your 75% for each session, less any tax the law requires us to deduct.</li>
+<li><strong>GST.</strong> Your price includes any GST you charge. You stay responsible for your own tax.</li>
 <li><strong>Response times.</strong> You keep to the response times in section 5.</li>
 <li><strong>Private sessions.</strong> Sessions run on Google Meet. Clients choose the name you see and whether their video is on. Please use that name, keep to their choice, and don&rsquo;t try to find out more about who they are. You contact them only through ShaadiOS. A chosen name protects the client&rsquo;s identity, by their choice.</li>
 <li><strong>Confidentiality.</strong> You keep everything about ShaadiOS clients, and ShaadiOS&rsquo;s business, confidential. You&rsquo;ll also sign a non-disclosure agreement.</li>
 <li><strong>Safety.</strong> If a client may be at risk of harm, you follow your professional duties and tell ShaadiOS straight away.</li>
 <li><strong>No recording.</strong> Sessions are never recorded by anyone.</li>
-<li><strong>Clients stay with ShaadiOS.</strong> You won&rsquo;t ask ShaadiOS clients to book or pay you outside ShaadiOS.</li>
+<li><strong>Clients stay with ShaadiOS.</strong> You won&rsquo;t ask ShaadiOS clients to book or pay you outside ShaadiOS. If a client later chooses to arrange sessions with you directly, that&rsquo;s their choice.</li>
 <li><strong>Data.</strong> You handle client information under India&rsquo;s Digital Personal Data Protection Act, 2023 and your professional rules. Your session notes stay with you.</li>
 <li><strong>Badge and ending.</strong> You carry the &ldquo;ShaadiOS Partner&rdquo; badge while the agreement is in force. Either of us can end it with 30 days&rsquo; notice.</li>
 </ol>
@@ -184,9 +186,8 @@
   function on(n) { return !!(f.elements[n] && f.elements[n].checked); }
   function sum() {
     var fee = Number(v('rate_session')) || 0, pct = 25;
-    document.getElementById('ob-sum').textContent = !fee ? 'Add your fee to see what you receive.'
-      : 'For a new client’s first ' + rupees(fee) + ' session: the client pays ' + rupees(fee) + (on('gst_registered') ? ' + GST' : '') + ' and no booking fee, and you receive '
-        + rupees(fee * (1 - pct / 100)) + (on('gst_registered') ? ' + GST' : '') + ' (after ' + pct + '% to ShaadiOS, before any tax deducted). Later sessions with that client: you keep all of it. Today clients pay you directly.';
+    document.getElementById('ob-sum').textContent = !fee ? 'Add your price to see what you receive.'
+      : 'For a ' + rupees(fee) + ' session, the client pays ' + rupees(fee) + ' and you receive ' + rupees(fee * (1 - pct / 100)) + ', before any tax deducted. Today clients pay you directly.';
     document.querySelector('[data-inperson]').hidden = !on('in_person');
   }
   if (!/^[a-f0-9]{48}$/.test(token)) return problem('This link isn\u2019t complete. Use the link ShaadiOS sent you, or ask for a new one.');
@@ -220,7 +221,8 @@
       ['languages', v('languages').length >= 2, 'Add the languages you work in.'],
       ['f_individual', formats.length > 0, 'Choose who you see.'],
       ['online', on('online') || on('in_person'), 'Choose online, in person, or both.'],
-      ['rate_session', +v('rate_session') >= 100, 'Add your fee per session.'],
+      ['rate_session', +v('rate_session') >= 100, 'Add your price per session.'],
+      ['advocate_no', !!f.querySelector('input[name=advocate]:checked'), 'Tell us whether you’re also a practising advocate.'],
       ['av_mon', Object.keys(availability).length > 0, 'Add at least one day you\u2019re available.'],
       ['weekly_hours', +v('weekly_hours') >= 1, 'Add the hours a week for ShaadiOS clients.'],
       ['account_holder', v('account_holder').length >= 2, 'Add the account holder\u2019s name.'],
@@ -245,9 +247,10 @@
       qualifications: v('qualifications'), registration: v('registration'), experience_years: +v('experience_years'), approaches: v('approaches'),
       languages: v('languages'), formats: formats, online: on('online'), in_person: on('in_person'), location: on('in_person') ? v('location') : '',
       session_minutes: +v('session_minutes'), rate_session_paise: paise('rate_session'), rate_couples_paise: paise('rate_couples'),
-      rate_hour_paise: paise('rate_hour'), first_session_paise: paise('rate_first'), gst_registered: on('gst_registered'),
+      rate_hour_paise: paise('rate_hour'), first_session_paise: '', gst_registered: on('gst_registered'),
       availability: availability, weekly_hours: +v('weekly_hours'), confirm_within_hours: +v('confirm_within_hours'),
-      first_session_within_days: +v('first_session_within_days'), cancel_notice_hours: +v('cancel_notice_hours'), start_date: v('start_date'),
+      first_session_within_days: +v('first_session_within_days'), cancel_notice_hours: 24, start_date: v('start_date'),
+      practising_advocate: f.querySelector('input[name=advocate]:checked').value === 'yes',
       account_holder: v('account_holder'), account_number: acct, ifsc: v('ifsc').toUpperCase(), signed_name: v('signed_name'),
       consents: { accurate: true, terms: true, anonymous: true, confidential: true, safeguarding: true, no_recording: true, no_solicit: true, data: true, privacy: true }
     };
