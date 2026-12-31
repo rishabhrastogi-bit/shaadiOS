@@ -129,12 +129,12 @@
 
 <fieldset><legend>7. Terms</legend>
 <ol class="terms">
-<li><strong>Payment.</strong> ShaadiOS collects your session fee from the client, plus a ShaadiOS booking fee of <span data-fee></span> that the client pays (waived during early access).</li>
-<li><strong>Commission.</strong> ShaadiOS keeps <strong><span data-pct></span>%</strong> of each session fee (before GST).</li>
-<li><strong>Payouts.</strong> Monthly, by the 10th, for sessions held the month before, into the account above: your fees minus the commission and any refunds, and any tax deducted as the law requires.</li>
+<li><strong>Payment.</strong> Clients book sessions in the app for free, and there is no booking fee. Until in-app payments start, clients pay you directly, at the price you set. When payments start in the app, ShaadiOS will collect your session fee from the client and tell you first.</li>
+<li><strong>Commission.</strong> ShaadiOS keeps <strong>25%</strong> of your fee for a new client&rsquo;s first session with you (before GST). It comes out of your fee, never on top of what the client pays. Later sessions with that client are yours in full.</li>
+<li><strong>Payouts.</strong> Once payments are in the app: monthly, by the 10th, for sessions held the month before, into the account above: your fees minus the commission and any refunds, and any tax deducted as the law requires.</li>
 <li><strong>GST.</strong> If you charge GST, it&rsquo;s added to your fee and shown to the client.</li>
 <li><strong>Response times.</strong> You keep to the response times in section 5.</li>
-<li><strong>Anonymity.</strong> Clients may book under a first name they choose. You won&rsquo;t try to find out who they are, and you contact them only through ShaadiOS.</li>
+<li><strong>Private sessions.</strong> Sessions run on Google Meet. Clients choose the name you see and whether their video is on. Please use that name, keep to their choice, and don&rsquo;t try to find out more about who they are. You contact them only through ShaadiOS. A chosen name protects the client&rsquo;s identity, by their choice.</li>
 <li><strong>Confidentiality.</strong> You keep everything about ShaadiOS clients, and ShaadiOS&rsquo;s business, confidential. You&rsquo;ll also sign a non-disclosure agreement.</li>
 <li><strong>Safety.</strong> If a client may be at risk of harm, you follow your professional duties and tell ShaadiOS straight away.</li>
 <li><strong>No recording.</strong> Sessions are never recorded by anyone.</li>
@@ -144,7 +144,7 @@
 </ol>
 <label class="check"><input type="checkbox" name="c_accurate"> <span>The details in this form are true, and I&rsquo;m allowed to share them.</span></label>
 <label class="check"><input type="checkbox" name="c_terms"> <span>I agree to the payment, commission and payout terms (1&ndash;5).</span></label>
-<label class="check"><input type="checkbox" name="c_anonymous"> <span>I&rsquo;ll respect clients&rsquo; anonymity (6).</span></label>
+<label class="check"><input type="checkbox" name="c_anonymous"> <span>I&rsquo;ll use the name each client chooses and respect their video setting (6).</span></label>
 <label class="check"><input type="checkbox" name="c_confidential"> <span>I&rsquo;ll keep client and ShaadiOS information confidential, and sign the NDA (7).</span></label>
 <label class="check"><input type="checkbox" name="c_safeguarding"> <span>I&rsquo;ll tell ShaadiOS straight away if a client may be at risk of harm (8).</span></label>
 <label class="check"><input type="checkbox" name="c_no_recording"> <span>I won&rsquo;t record sessions (9).</span></label>
@@ -183,18 +183,16 @@
   function v(n) { var el = f.elements[n]; return el ? (el.value || '').trim() : ''; }
   function on(n) { return !!(f.elements[n] && f.elements[n].checked); }
   function sum() {
-    var fee = Number(v('rate_session')) || 0, pct = terms.commission_pct || 0;
+    var fee = Number(v('rate_session')) || 0, pct = 25;
     document.getElementById('ob-sum').textContent = !fee ? 'Add your fee to see what you receive.'
-      : 'For a ' + rupees(fee) + ' session: the client pays ' + rupees(fee) + (on('gst_registered') ? ' + GST' : '') + ' plus the ShaadiOS booking fee, and you receive '
-        + rupees(fee * (1 - pct / 100)) + (on('gst_registered') ? ' + GST' : '') + ' (after ' + pct + '% commission, before any tax deducted).';
+      : 'For a new client’s first ' + rupees(fee) + ' session: the client pays ' + rupees(fee) + (on('gst_registered') ? ' + GST' : '') + ' and no booking fee, and you receive '
+        + rupees(fee * (1 - pct / 100)) + (on('gst_registered') ? ' + GST' : '') + ' (after ' + pct + '% to ShaadiOS, before any tax deducted). Later sessions with that client: you keep all of it. Today clients pay you directly.';
     document.querySelector('[data-inperson]').hidden = !on('in_person');
   }
   if (!/^[a-f0-9]{48}$/.test(token)) return problem('This link isn\u2019t complete. Use the link ShaadiOS sent you, or ask for a new one.');
   call({ action: 'info', token: token }).then(function (j) {
     terms = j;
     document.getElementById('ob-name').textContent = j.name;
-    document.querySelectorAll('[data-pct]').forEach(function (e) { e.textContent = String(j.commission_pct); });
-    document.querySelectorAll('[data-fee]').forEach(function (e) { e.textContent = rupees(j.booking_fee_paise / 100); });
     f.elements.display_name.value = j.name; f.elements.email.value = j.email;
     document.getElementById('ob-today').textContent = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
     document.getElementById('ob-loading').hidden = true; document.getElementById('ob-intro').hidden = false; f.hidden = false; sum();

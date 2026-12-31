@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session request — ShaadiOS</title>
+<meta name="description" content="Reply to a ShaadiOS session request.">
+<meta property="og:title" content="Session request — ShaadiOS"><meta property="og:description" content="Reply to a ShaadiOS session request.">
+<meta property="og:image" content="https://shaadios.app/img/logo/logo-stacked.png"><meta property="og:type" content="website"><meta property="og:site_name" content="ShaadiOS"><meta property="og:image:width" content="2000"><meta property="og:image:height" content="1317"><meta property="og:image:alt" content="ShaadiOS logo: two interlocking rings in rose and sage"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Session request — ShaadiOS"><meta name="twitter:description" content="Reply to a ShaadiOS session request."><meta name="twitter:image" content="https://shaadios.app/img/logo/logo-stacked.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/img/logo/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=17a497c8"><link rel="stylesheet" href="/story.css?v=1aa046ff"><link rel="stylesheet" href="/site.css?v=7ad7f1ef"><meta name="color-scheme" content="light">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ShaadiOS","url":"https://shaadios.app/","logo":"https://shaadios.app/img/logo/logo-stacked.png","email":"support@shaadios.app","sameAs":["https://www.instagram.com/shaadios.app/","https://www.facebook.com/profile.php?id=1288207277718615","https://www.threads.com/@shaadios.app","https://www.linkedin.com/company/shaadios-app/","https://x.com/ShaadiOS"]}</script>
+</head><body>
+<header class="bar solid"><a href="/" class="brand"><img src="/img/logo/logo-horizontal.svg" alt="ShaadiOS" width="150" height="35"></a><nav onclick="if(event.target.closest('a')){var h=this.parentNode;h.classList.remove('open');h.querySelector('.menu-btn').setAttribute('aria-expanded','false')}"><a href="/about">About</a><a href="/features">Features</a><a href="/tutorials">Tutorials</a><a href="/#help">Find help</a><a href="/guides/">Blog</a><a class="pill" href="/early-access">Get the app</a></nav><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="var o=this.parentNode.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span></button></header>
+<main class="wrap legal sessreq">
+<style>
+.sessreq .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:24px}
+.sessreq .opts{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.sessreq .times{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.sessreq button.btn{cursor:pointer;border:0;font:inherit;text-align:left}
+.sessreq button.ghost{background:#F1ECF7;color:#4a3470}
+.sessreq button.ghost:hover{background:#E8E0F2}
+.sessreq button[disabled]{opacity:.55;cursor:default}
+.sessreq .err{color:#B3261E;font-weight:500}
+.sessreq [hidden]{display:none!important}
+</style>
+<h1>Session request</h1>
+<div id="sr-loading"><p class="lead">Opening&hellip;</p></div>
+
+<div id="sr-open" class="panel" hidden>
+<p class="lead">Someone on ShaadiOS<sup class="tm">&trade;</sup> would like a <span data-service></span> session with <strong data-provider></strong>.</p>
+<p id="sr-name-line">Name to use: <strong data-name></strong></p>
+<p id="sr-both" hidden>Two people would like to join.</p>
+<p>Which of these times suits you? We&rsquo;ll confirm the exact time with you next.</p>
+<div class="times" id="sr-times"></div>
+<div class="opts"><button class="btn ghost" type="button" id="sr-none">None of these work</button><button class="btn ghost" type="button" id="sr-decline">Decline</button></div>
+</div>
+
+<div id="sr-done" class="panel" hidden>
+<p class="lead">Thank you. Your reply has reached ShaadiOS.</p>
+<p id="sr-done-text">We&rsquo;ll be in touch to confirm the details.</p>
+</div>
+
+<div id="sr-closed" class="panel" hidden>
+<p class="lead">There&rsquo;s nothing more to do here.</p>
+<p>This request has already been taken care of. Thank you.</p>
+</div>
+
+<div id="sr-problem" class="panel" hidden><p class="lead" id="sr-problem-text"></p></div>
+<p class="err" id="sr-error" role="alert" hidden></p>
+<p class="small" style="margin-top:32px">Questions? Email <a href="mailto:buddy@shaadios.app">buddy@shaadios.app</a>.</p>
+</main>
+<script>
+(function () {
+  var URL_ = 'https://lnjmigsyflgvzfbhpiow.supabase.co/functions/v1/provider-session';
+  var token = new URLSearchParams(location.hash.slice(1)).get('t') || '';
+  var panels = ['sr-loading', 'sr-open', 'sr-done', 'sr-closed', 'sr-problem'];
+  var err = document.getElementById('sr-error');
+  function show(id) { panels.forEach(function (x) { document.getElementById(x).hidden = x !== id; }); }
+  function problem(t) { document.getElementById('sr-problem-text').textContent = t; show('sr-problem'); }
+  function call(body) {
+    return fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .catch(function () { throw new Error('Couldn\u2019t reach ShaadiOS. Check your internet connection and try again.'); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.'); return j; }); });
+  }
+  function text(sel, v) { document.querySelectorAll(sel).forEach(function (e) { e.textContent = v; }); }
+  function render(s) {
+    err.hidden = true;
+    if (s.state === 'closed') return show('sr-closed');
+    if (s.state === 'answered' || s.state === 'expired') {
+      document.getElementById('sr-done-text').textContent = s.state === 'expired' ? 'This link has expired. ShaadiOS will be in touch to arrange it.' : 'We\u2019ll be in touch to confirm the details.';
+      return show('sr-done');
+    }
+    text('[data-provider]', s.provider || ''); text('[data-service]', s.service === 'mediation' ? 'mediation' : 'counselling');
+    text('[data-name]', s.name || ''); document.getElementById('sr-name-line').hidden = !s.name;
+    document.getElementById('sr-both').hidden = s.who !== 'both';
+    var box = document.getElementById('sr-times'); box.innerHTML = '';
+    (s.prefs || []).forEach(function (t, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = t;
+      b.addEventListener('click', function () { answer({ choice: 'pick', pick: i }, b); });
+      box.appendChild(b);
+    });
+    show('sr-open');
+  }
+  function answer(a, btn) {
+    err.hidden = true;
+    var all = document.querySelectorAll('#sr-open button'); all.forEach(function (x) { x.disabled = true; });
+    call(Object.assign({ action: 'answer', token: token }, a))
+      .then(function (s) { render(s); window.scrollTo(0, 0); })
+      .catch(function (x) { all.forEach(function (y) { y.disabled = false; }); err.textContent = x.message; err.hidden = false; });
+  }
+  document.getElementById('sr-none').addEventListener('click', function () { answer({ choice: 'none' }, this); });
+  document.getElementById('sr-decline').addEventListener('click', function () { answer({ choice: 'decline' }, this); });
+  if (!/^[a-f0-9]{48}$/.test(token)) return problem('This link isn\u2019t complete. Use the link in your latest email from ShaadiOS.');
+  call({ action: 'view', token: token }).then(render).catch(function (x) { problem(x.message); });
+})();
+</script>
+<footer class="foot"><img src="/img/logo/logo-horizontal.svg" alt="ShaadiOS" width="160" height="37" loading="lazy"><div class="social"><a href="https://www.instagram.com/shaadios.app/" target="_blank" rel="noopener me" aria-label="ShaadiOS on Instagram" style="--i:url(/img/icons/instagram.svg)"></a><a href="https://www.facebook.com/profile.php?id=1288207277718615" target="_blank" rel="noopener me" aria-label="ShaadiOS on Facebook" style="--i:url(/img/icons/facebook.svg)"></a><a href="https://www.threads.com/@shaadios.app" target="_blank" rel="noopener me" aria-label="ShaadiOS on Threads" style="--i:url(/img/icons/threads.svg)"></a><a href="https://www.linkedin.com/company/shaadios-app/" target="_blank" rel="noopener me" aria-label="ShaadiOS on LinkedIn" style="--i:url(/img/icons/linkedin.svg)"></a><a href="https://x.com/ShaadiOS" target="_blank" rel="noopener me" aria-label="ShaadiOS on X" style="--i:url(/img/icons/x.svg)"></a></div><nav class="f-links" aria-label="More from ShaadiOS"><a href="/features">Features</a><a href="/tutorials">Tutorials</a><a href="/guides/">Blog</a><a href="/founding">Founding members</a><a href="/schedule-planner">Schedule planner</a><a href="/about">About</a><a href="/partners">For professionals</a><a href="/contact">Contact</a><a href="/security">Privacy &amp; security</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a><a href="/delete-account">Delete account</a></nav><p class="help">In danger? Call 112 &middot; Women Helpline 181 &middot; Childline 1098 &middot; Tele-MANAS 14416 &middot; Outside India, your local emergency number. ShaadiOS&trade; is not a law firm, a medical provider or an emergency service. AI features give general guidance, not legal, medical or therapeutic advice.</p><p class="copy-r">&copy; 2026 ShaadiOS&trade;. All rights reserved. ShaadiOS&trade; is a trademark (application pending). Photos: Unsplash; people shown are models.</p></footer><script src="/script.js?v=e2769b03" defer></script></body></html>

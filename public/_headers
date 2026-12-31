@@ -16,6 +16,10 @@
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
   Cache-Control: no-store
+/session-request*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
 /record/*
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
